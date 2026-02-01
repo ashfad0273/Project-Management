@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquidX Agency - Project Management</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8b5cf6',
+                        'primary-hover': '#7c3aed',
+                        dark: {
+                            900: '#09090b',
+                            800: '#0f0f12',
+                            700: '#18181b',
+                            600: '#27272a',
+                            500: '#3f3f46',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Quill.js Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-dark-900 text-white min-h-screen antialiased font-sans">
+
+    <!-- ============================================================ -->
+    <!-- =================== AUTH OVERLAY =========================== -->
+    <!-- ============================================================ -->
+    <div id="authOverlay" class="fixed inset-0 bg-dark-900 z-[100] flex items-center justify-center p-4">
+        <div class="bg-dark-700 p-8 rounded-2xl border border-dark-600 w-full max-w-md auth-card">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <ion-icon name="code-working-outline" class="text-3xl text-primary"></ion-icon>
+                </div>
+                <h1 class="text-2xl font-bold mb-2">SquidX Agency</h1>
+                <p class="text-gray-400 text-sm">Enter your agency key to continue</p>
+            </div>
+            <form id="authForm" class="space-y-4">
+                <div class="relative">
+                    <ion-icon name="key-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></ion-icon>
+                    <input 
+                        type="password" 
+                        id="authKeyInput" 
+                        placeholder="Enter Agency Key"
+                        class="w-full pl-12 pr-4 py-3.5 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                        autocomplete="off"
+                    >
+                </div>
+                <p id="authError" class="text-red-400 text-sm text-center hidden">
+                    <ion-icon name="alert-circle-outline" class="align-middle mr-1"></ion-icon>
+                    <span>Invalid agency key</span>
+                </p>
+                <button 
+                    type="submit"
+                    class="w-full py-3.5 bg-primary hover:bg-primary-hover rounded-xl font-semibold text-white transition-colors"
+                >
+                    Unlock Dashboard
+                </button>
+            </form>
+            <p class="text-center text-gray-500 text-xs mt-6">
+                <ion-icon name="shield-checkmark-outline" class="align-middle mr-1"></ion-icon>
+                Protected workspace
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== MAIN APPLICATION ======================= -->
+    <!-- ============================================================ -->
+    <div id="mainApp" class="hidden">
+        
+        <!-- =================== NAVIGATION ========================= -->
+        <nav class="bg-dark-800/80 backdrop-blur-xl border-b border-dark-600 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    
+                    <!-- Logo & Nav Links -->
+                    <div class="flex items-center gap-8">
+                        <a href="#" class="flex items-center gap-2.5 group" data-nav="dashboard">
+                            <ion-icon name="code-working-outline" class="text-2xl text-primary group-hover:scale-110 transition-transform"></ion-icon>
+                            <span class="font-bold text-lg hidden sm:block">SquidX</span>
+                        </a>
+                        <div class="flex gap-1">
+                            <a 
+                                href="#" 
+                                class="nav-link px-4 py-2 text-gray-400 hover:text-white font-medium text-sm transition-colors rounded-lg"
+                                data-nav="dashboard"
+                            >
+                                <ion-icon name="grid-outline" class="mr-1.5 align-middle"></ion-icon>
+                                <span class="align-middle">Projects</span>
+                            </a>
+                            <a 
+                                href="#" 
+                                class="nav-link px-4 py-2 text-gray-400 hover:text-white font-medium text-sm transition-colors rounded-lg"
+                                data-nav="members"
+                            >
+                                <ion-icon name="people-outline" class="mr-1.5 align-middle"></ion-icon>
+                                <span class="align-middle">Members</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Actions -->
+                    <div class="flex items-center gap-3">
+                        <button 
+                            id="refreshBtn"
+                            class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-dark-700 transition-all"
+                            title="Refresh Data"
+                        >
+                            <ion-icon name="refresh-outline" class="text-xl"></ion-icon>
+                        </button>
+                        <button 
+                            id="logoutBtn"
+                            class="text-gray-400 hover:text-white text-sm flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-dark-700 transition-all"
+                            title="Logout"
+                        >
+                            <ion-icon name="log-out-outline" class="text-lg"></ion-icon>
+                            <span class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- =================== PAGE CONTAINER ===================== -->
+        <main id="pageContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- =============== LOADING STATE ====================== -->
+            <div id="loadingState" class="py-20 text-center hidden">
+                <div class="inline-flex items-center gap-3 text-gray-400">
+                    <ion-icon name="sync-outline" class="text-2xl animate-spin"></ion-icon>
+                    <span>Loading data...</span>
+                </div>
+            </div>
+
+            <!-- =============== DASHBOARD PAGE ===================== -->
+            <section id="pageDashboard" class="page-section hidden">
+                
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Projects</h1>
+                        <p class="text-gray-400 mt-1">Manage and track your agency projects</p>
+                    </div>
+                    <button 
+                        id="addProjectBtn"
+                        class="bg-primary hover:bg-primary-hover px-6 py-3 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-white shadow-lg shadow-primary/20 transition-all"
+                    >
+                        <ion-icon name="add-outline" class="text-xl"></ion-icon>
+                        Add Project
+                    </button>
+                </div>
+                
+                <!-- Search & Filter Bar -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <ion-icon name="search-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></ion-icon>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Search projects..."
+                            class="w-full pl-12 pr-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                        >
+                    </div>
+                    
+                    <!-- Status Filter -->
+                    <div class="relative">
+                        <select 
+                            id="statusFilter"
+                            class="appearance-none w-full sm:w-44 px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                        >
+                            <option value="all">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                    </div>
+                    
+                    <!-- Urgency Filter -->
+                    <div class="relative">
+                        <select 
+                            id="urgencyFilter"
+                            class="appearance-none w-full sm:w-40 px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                        >
+                            <option value="all">All Urgency</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                        <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                    </div>
+                </div>
+                
+                <!-- Stats Bar -->
+                <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Total</p>
+                        <p id="statTotal" class="text-2xl font-bold mt-1">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Active</p>
+                        <p id="statActive" class="text-2xl font-bold mt-1 text-green-400">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">On Hold</p>
+                        <p id="statOnHold" class="text-2xl font-bold mt-1 text-yellow-400">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Overdue</p>
+                        <p id="statOverdue" class="text-2xl font-bold mt-1 text-red-400">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Urgent</p>
+                        <p id="statUrgent" class="text-2xl font-bold mt-1 text-orange-400">0</p>
+                    </div>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyProjectsState" class="py-20 text-center hidden">
+                    <div class="w-20 h-20 bg-dark-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <ion-icon name="folder-open-outline" class="text-4xl text-gray-500"></ion-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">No projects found</h3>
+                    <p class="text-gray-400 mb-6">Get started by creating your first project</p>
+                    <button 
+                        class="bg-primary hover:bg-primary-hover px-6 py-3 rounded-xl font-semibold inline-flex items-center gap-2 text-white transition-all add-project-trigger"
+                    >
+                        <ion-icon name="add-outline" class="text-xl"></ion-icon>
+                        Create Project
+                    </button>
+                </div>
+                
+                <!-- No Results State -->
+                <div id="noResultsState" class="py-20 text-center hidden">
+                    <div class="w-20 h-20 bg-dark-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <ion-icon name="search-outline" class="text-4xl text-gray-500"></ion-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">No matching projects</h3>
+                    <p class="text-gray-400">Try adjusting your search or filters</p>
+                </div>
+                
+                <!-- Projects Grid -->
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- =============== MEMBERS PAGE ======================= -->
+            <section id="pageMembers" class="page-section hidden">
+                
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Team Members</h1>
+                        <p class="text-gray-400 mt-1">Manage your agency team</p>
+                    </div>
+                    <button 
+                        id="addMemberBtn"
+                        class="bg-primary hover:bg-primary-hover px-6 py-3 rounded-xl font-semibold inline-flex items-center justify-center gap-2 text-white shadow-lg shadow-primary/20 transition-all"
+                    >
+                        <ion-icon name="person-add-outline" class="text-xl"></ion-icon>
+                        Add Member
+                    </button>
+                </div>
+                
+                <!-- Members Stats -->
+                <div id="membersStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Total</p>
+                        <p id="memberStatTotal" class="text-2xl font-bold mt-1">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Available</p>
+                        <p id="memberStatAvailable" class="text-2xl font-bold mt-1 text-green-400">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Busy</p>
+                        <p id="memberStatBusy" class="text-2xl font-bold mt-1 text-yellow-400">0</p>
+                    </div>
+                    <div class="bg-dark-800 border border-dark-600 rounded-xl p-4">
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">On Leave</p>
+                        <p id="memberStatOnLeave" class="text-2xl font-bold mt-1 text-gray-400">0</p>
+                    </div>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyMembersState" class="py-20 text-center hidden">
+                    <div class="w-20 h-20 bg-dark-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <ion-icon name="people-outline" class="text-4xl text-gray-500"></ion-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">No team members yet</h3>
+                    <p class="text-gray-400 mb-6">Add your first team member to get started</p>
+                    <button 
+                        class="bg-primary hover:bg-primary-hover px-6 py-3 rounded-xl font-semibold inline-flex items-center gap-2 text-white transition-all add-member-trigger"
+                    >
+                        <ion-icon name="person-add-outline" class="text-xl"></ion-icon>
+                        Add Member
+                    </button>
+                </div>
+                
+                <!-- Members Grid -->
+                <div id="membersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- =============== PROJECT DETAIL PAGE ================ -->
+            <section id="pageProjectDetail" class="page-section hidden">
+                
+                <!-- Top Bar: Back Button & Actions -->
+                <div class="flex items-center justify-between mb-6">
+                    <button 
+                        id="backToDashboardBtn"
+                        class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+                    >
+                        <ion-icon name="arrow-back-outline" class="text-xl"></ion-icon>
+                        <span>Back to Projects</span>
+                    </button>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2">
+                        <!-- Edit/Cancel/Save Buttons -->
+                        <button 
+                            id="editProjectBtn"
+                            class="bg-dark-700 hover:bg-dark-600 px-4 py-2 rounded-xl font-medium inline-flex items-center gap-2 text-white transition-all border border-dark-600"
+                        >
+                            <ion-icon name="create-outline" class="text-lg"></ion-icon>
+                            <span>Edit</span>
+                        </button>
+                        <button 
+                            id="cancelEditBtn"
+                            class="bg-dark-700 hover:bg-dark-600 px-4 py-2 rounded-xl font-medium inline-flex items-center gap-2 text-white transition-all border border-dark-600 hidden"
+                        >
+                            <ion-icon name="close-outline" class="text-lg"></ion-icon>
+                            <span>Cancel</span>
+                        </button>
+                        <button 
+                            id="saveProjectBtn"
+                            class="bg-primary hover:bg-primary-hover px-4 py-2 rounded-xl font-medium inline-flex items-center gap-2 text-white transition-all hidden"
+                        >
+                            <ion-icon name="save-outline" class="text-lg"></ion-icon>
+                            <span>Save Changes</span>
+                        </button>
+                        <button 
+                            id="deleteProjectBtn"
+                            class="bg-red-500/20 hover:bg-red-500/30 text-red-400 px-3 py-2 rounded-xl font-medium inline-flex items-center gap-2 transition-all"
+                        >
+                            <ion-icon name="trash-outline" class="text-lg"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project Header Section -->
+                <div class="bg-dark-800 border border-dark-600 rounded-2xl p-6 mb-6">
+                    <!-- Title & Badges Row -->
+                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
+                        <div class="flex-1">
+                            <!-- Project Name (Read-only by default) -->
+                            <h1 
+                                id="projectNameDisplay" 
+                                class="text-2xl sm:text-3xl font-bold"
+                            >Project Name</h1>
+                            <input 
+                                type="text"
+                                id="projectNameInput"
+                                class="text-2xl sm:text-3xl font-bold bg-dark-700 border border-dark-500 rounded-lg px-3 py-2 w-full focus:border-primary focus:outline-none hidden"
+                                placeholder="Project Name"
+                            >
+                        </div>
+                        
+                        <!-- Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="projectStatusBadge" class="status-badge text-xs px-3 py-1.5 rounded-full font-semibold">
+                                Active
+                            </span>
+                            <span id="projectUrgencyBadge" class="urgency-badge text-xs px-3 py-1.5 rounded-full font-semibold">
+                                Medium
+                            </span>
+                            <span id="projectMoodBadge" class="text-xl" title="Client Mood">😐</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Description Section -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs text-gray-500 uppercase tracking-wider">Description</label>
+                            <button 
+                                id="expandDescriptionBtn"
+                                class="text-primary hover:text-primary-hover text-sm flex items-center gap-1 transition-colors opacity-0 group-hover:opacity-100"
+                                title="Expand Description"
+                            >
+                                <ion-icon name="expand-outline"></ion-icon>
+                                <span>Expand</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Description Display (4 lines max) -->
+                        <div 
+                            id="descriptionDisplay" 
+                            class="description-preview text-gray-300 relative group cursor-pointer"
+                        >
+                            <div id="descriptionContent" class="line-clamp-4 prose prose-invert prose-sm max-w-none">
+                                No description provided.
+                            </div>
+                            <!-- Expand overlay on hover -->
+                            <div 
+                                id="descriptionExpandOverlay"
+                                class="absolute inset-0 bg-gradient-to-t from-dark-800 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2 pointer-events-none"
+                            >
+                                <span class="text-primary text-sm flex items-center gap-1 pointer-events-auto">
+                                    <ion-icon name="expand-outline"></ion-icon>
+                                    Click to expand
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Description Editor (Hidden by default) -->
+                        <div id="descriptionEditorWrapper" class="hidden">
+                            <div id="descriptionEditor" class="bg-dark-700 rounded-xl border border-dark-500"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Meta Fields Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Status -->
+                        <div>
+                            <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">Status</label>
+                            <p id="projectStatusDisplay" class="text-white font-medium">Active</p>
+                            <div id="projectStatusEditWrapper" class="relative hidden">
+                                <select 
+                                    id="projectStatusSelect"
+                                    class="appearance-none w-full px-4 py-2.5 pr-10 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors text-sm"
+                                >
+                                    <option value="Active">Active</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                                <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-sm"></ion-icon>
+                            </div>
+                        </div>
+                        
+                        <!-- Client Mood -->
+                        <div>
+                            <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">Client Mood</label>
+                            <p id="projectMoodDisplay" class="text-white font-medium">Curious</p>
+                            <div id="projectMoodEditWrapper" class="relative hidden">
+                                <select 
+                                    id="projectMoodSelect"
+                                    class="appearance-none w-full px-4 py-2.5 pr-10 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors text-sm"
+                                >
+                                    <option value="Curious">🤔 Curious</option>
+                                    <option value="Happy">😊 Happy</option>
+                                    <option value="Neutral">😐 Neutral</option>
+                                    <option value="Concerned">😟 Concerned</option>
+                                    <option value="Upset">😡 Upset</option>
+                                </select>
+                                <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-sm"></ion-icon>
+                            </div>
+                        </div>
+                        
+                        <!-- Start Date -->
+                        <div>
+                            <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">Start Date</label>
+                            <p id="projectStartDateDisplay" class="text-white font-medium">Jan 15, 2024</p>
+                            <input 
+                                type="date"
+                                id="projectStartDateInput"
+                                class="w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none transition-colors text-sm hidden"
+                            >
+                        </div>
+                        
+                        <!-- Deadline -->
+                        <div>
+                            <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">Deadline</label>
+                            <p id="projectDeadlineDisplay" class="text-white font-medium">Feb 28, 2024</p>
+                            <input 
+                                type="date"
+                                id="projectDeadlineInput"
+                                class="w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none transition-colors text-sm hidden"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Urgency (Second Row) -->
+                    <div class="mt-4">
+                        <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">Urgency Level</label>
+                        <p id="projectUrgencyDisplay" class="text-white font-medium">Medium</p>
+                        <div id="projectUrgencyEditWrapper" class="relative hidden w-full md:w-1/4">
+                            <select 
+                                id="projectUrgencySelect"
+                                class="appearance-none w-full px-4 py-2.5 pr-10 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors text-sm"
+                            >
+                                <option value="Low">🟢 Low</option>
+                                <option value="Medium">🟡 Medium</option>
+                                <option value="High">🟠 High</option>
+                                <option value="Urgent">🔴 Urgent</option>
+                            </select>
+                            <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-sm"></ion-icon>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timer Section -->
+                <div class="bg-dark-800 border border-dark-600 rounded-2xl p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <!-- Timer Label & State -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <ion-icon name="timer-outline" class="text-2xl text-primary"></ion-icon>
+                            </div>
+                            <div>
+                                <p id="timerLabel" class="text-sm text-gray-400">Time Remaining</p>
+                                <p id="timerStateLabel" class="text-xs text-gray-500 hidden">Project is active</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Timer Display -->
+                        <div class="flex items-center gap-4">
+                            <!-- Paused Badge -->
+                            <span 
+                                id="pausedBadge" 
+                                class="px-3 py-1.5 bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 rounded-full text-xs font-semibold uppercase hidden"
+                            >
+                                <ion-icon name="pause-outline" class="align-middle mr-1"></ion-icon>
+                                Paused
+                            </span>
+                            
+                            <!-- Completed Badge -->
+                            <span 
+                                id="completedBadge" 
+                                class="px-3 py-1.5 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full text-xs font-semibold uppercase hidden"
+                            >
+                                <ion-icon name="checkmark-circle-outline" class="align-middle mr-1"></ion-icon>
+                                Completed
+                            </span>
+                            
+                            <!-- Timer Countdown -->
+                            <div id="timerCountdown" class="flex items-center gap-2 text-3xl md:text-4xl font-mono font-bold tracking-wider">
+                                <div class="timer-segment">
+                                    <span id="timerDays" class="text-white">00</span>
+                                    <span class="text-gray-500 text-sm">D</span>
+                                </div>
+                                <span class="text-gray-600">:</span>
+                                <div class="timer-segment">
+                                    <span id="timerHours" class="text-white">00</span>
+                                    <span class="text-gray-500 text-sm">H</span>
+                                </div>
+                                <span class="text-gray-600">:</span>
+                                <div class="timer-segment">
+                                    <span id="timerMinutes" class="text-white">00</span>
+                                    <span class="text-gray-500 text-sm">M</span>
+                                </div>
+                                <span class="text-gray-600">:</span>
+                                <div class="timer-segment">
+                                    <span id="timerSeconds" class="text-white">00</span>
+                                    <span class="text-gray-500 text-sm">S</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Bar -->
+                    <div class="mt-6">
+                        <div class="flex items-center justify-between text-xs text-gray-500 mb-2">
+                            <span id="timelineStartLabel">Started: Jan 15, 2024</span>
+                            <span id="timelineEndLabel">Deadline: Feb 28, 2024</span>
+                        </div>
+                        <div class="h-2 bg-dark-600 rounded-full overflow-hidden">
+                            <div 
+                                id="timelineProgress" 
+                                class="h-full bg-gradient-to-r from-primary to-primary-hover rounded-full transition-all duration-500"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                        <p id="timelinePercentage" class="text-xs text-gray-500 mt-2 text-center">0% of time elapsed</p>
+                    </div>
+                </div>
+                
+                <!-- Two Column Layout: Team & Files -->
+                <div class="grid lg:grid-cols-2 gap-6">
+                    
+                    <!-- Team Members Section -->
+                    <div class="bg-dark-800 border border-dark-600 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold flex items-center gap-2">
+                                <ion-icon name="people-outline" class="text-primary"></ion-icon>
+                                Team Members
+                            </h3>
+                            <button 
+                                id="addTeamMemberBtn"
+                                class="text-primary hover:text-primary-hover text-sm flex items-center gap-1 transition-colors hidden"
+                            >
+                                <ion-icon name="add-circle-outline"></ion-icon>
+                                Add
+                            </button>
+                        </div>
+                        
+                        <!-- Team Member Selector (Hidden by default) -->
+                        <div id="teamMemberSelector" class="mb-4 hidden">
+                            <div class="relative">
+                                <select 
+                                    id="teamMemberSelect"
+                                    class="appearance-none w-full px-4 py-2.5 pr-10 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors text-sm"
+                                >
+                                    <option value="">Select a member...</option>
+                                </select>
+                                <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-sm"></ion-icon>
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button id="confirmAddMember" class="flex-1 py-2 bg-primary hover:bg-primary-hover rounded-lg text-sm font-medium transition-colors">Add</button>
+                                <button id="cancelAddMember" class="flex-1 py-2 bg-dark-600 hover:bg-dark-500 rounded-lg text-sm font-medium transition-colors">Cancel</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Empty Team State -->
+                        <div id="emptyTeamState" class="py-8 text-center hidden">
+                            <ion-icon name="people-outline" class="text-4xl text-gray-600 mb-2"></ion-icon>
+                            <p class="text-gray-500 text-sm">No team members assigned</p>
+                        </div>
+                        
+                        <!-- Team Members List -->
+                        <div id="teamMembersList" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Files Section -->
+                    <div class="bg-dark-800 border border-dark-600 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold flex items-center gap-2">
+                                <ion-icon name="document-outline" class="text-primary"></ion-icon>
+                                Files & Links
+                            </h3>
+                            <button 
+                                id="addFileBtn"
+                                class="text-primary hover:text-primary-hover text-sm flex items-center gap-1 transition-colors hidden"
+                            >
+                                <ion-icon name="add-circle-outline"></ion-icon>
+                                Add
+                            </button>
+                        </div>
+                        
+                        <!-- File Input (Hidden by default) -->
+                        <div id="fileInputSection" class="mb-4 hidden">
+                            <div class="space-y-2">
+                                <input 
+                                    type="text"
+                                    id="fileNameInput"
+                                    placeholder="File name (e.g., Design Mockup)"
+                                    class="w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none text-sm"
+                                >
+                                <input 
+                                    type="url"
+                                    id="fileLinkInput"
+                                    placeholder="File URL (e.g., https://...)"
+                                    class="w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl focus:border-primary focus:outline-none text-sm"
+                                >
+                            </div>
+                            <div class="flex gap-2 mt-2">
+                                <button id="confirmAddFile" class="flex-1 py-2 bg-primary hover:bg-primary-hover rounded-lg text-sm font-medium transition-colors">Add</button>
+                                <button id="cancelAddFile" class="flex-1 py-2 bg-dark-600 hover:bg-dark-500 rounded-lg text-sm font-medium transition-colors">Cancel</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Empty Files State -->
+                        <div id="emptyFilesState" class="py-8 text-center hidden">
+                            <ion-icon name="document-outline" class="text-4xl text-gray-600 mb-2"></ion-icon>
+                            <p class="text-gray-500 text-sm">No files attached</p>
+                        </div>
+                        
+                        <!-- Files List -->
+                        <div id="filesList" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============================================================ -->
+<!-- =================== CREATE PROJECT MODAL =================== -->
+<!-- ============================================================ -->
+<div id="projectModal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="projectModalOverlay"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+        <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-2xl shadow-2xl modal-content max-h-[90vh] overflow-hidden flex flex-col">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-5 border-b border-dark-600 flex-shrink-0">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <ion-icon name="folder-outline" class="text-primary"></ion-icon>
+                    <span id="projectModalTitle">Create New Project</span>
+                </h2>
+                <button id="closeProjectModal" class="text-gray-400 hover:text-white p-1 hover:bg-dark-600 rounded-lg transition-colors">
+                    <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                </button>
+            </div>
+            
+            <!-- Modal Form (Scrollable) -->
+            <form id="projectForm" class="p-5 space-y-5 overflow-y-auto flex-1">
+                <input type="hidden" id="projectFormId">
+                
+                <!-- Project Name -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        Project Name <span class="text-red-400">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="projectFormName" 
+                        required
+                        class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                        placeholder="e.g., Website Redesign"
+                    >
+                </div>
+                
+                <!-- Description (Rich Text) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        Description
+                    </label>
+                    <div id="projectFormDescriptionEditor" class="bg-dark-800 rounded-xl border border-dark-600 quill-container"></div>
+                    <input type="hidden" id="projectFormDescription">
+                </div>
+                
+                <!-- Status & Client Mood Row -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                        <div class="relative">
+                            <select 
+                                id="projectFormStatus"
+                                class="appearance-none w-full px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                            >
+                                <option value="Active">Active</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Client Mood</label>
+                        <div class="relative">
+                            <select 
+                                id="projectFormMood"
+                                class="appearance-none w-full px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                            >
+                                <option value="Curious" selected>🤔 Curious</option>
+                                <option value="Happy">😊 Happy</option>
+                                <option value="Neutral">😐 Neutral</option>
+                                <option value="Concerned">😟 Concerned</option>
+                                <option value="Upset">😡 Upset</option>
+                            </select>
+                            <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Start Date & Deadline Row -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            Start Date <span class="text-red-400">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="projectFormStartDate"
+                            required
+                            class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                        >
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            Deadline <span class="text-red-400">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="projectFormDeadline"
+                            required
+                            class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Date Validation Error -->
+                <p id="dateValidationError" class="text-red-400 text-sm hidden">
+                    <ion-icon name="alert-circle-outline" class="align-middle mr-1"></ion-icon>
+                    <span>Start date cannot be after deadline</span>
+                </p>
+                
+                <!-- Urgency -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Urgency Level</label>
+                    <div class="relative">
+                        <select 
+                            id="projectFormUrgency"
+                            class="appearance-none w-full px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                        >
+                            <option value="Low">🟢 Low</option>
+                            <option value="Medium" selected>🟡 Medium</option>
+                            <option value="High">🟠 High</option>
+                            <option value="Urgent">🔴 Urgent</option>
+                        </select>
+                        <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                    </div>
+                </div>
+                
+                <!-- =================== TEAM MEMBERS SECTION =================== -->
+                <div class="border-t border-dark-600 pt-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-medium text-gray-300 flex items-center gap-2">
+                            <ion-icon name="people-outline" class="text-primary"></ion-icon>
+                            Team Members
+                        </label>
+                        <button 
+                            type="button"
+                            id="projectFormAddMemberBtn"
+                            class="text-primary hover:text-primary-hover text-sm flex items-center gap-1 transition-colors"
+                        >
+                            <ion-icon name="add-circle-outline"></ion-icon>
+                            Add Member
+                        </button>
+                    </div>
+                    
+                    <!-- Member Selector (Hidden by default) -->
+                    <div id="projectFormMemberSelector" class="mb-3 hidden">
+                        <div class="flex gap-2">
+                            <div class="relative flex-1">
+                                <select 
+                                    id="projectFormMemberSelect"
+                                    class="appearance-none w-full px-4 py-2.5 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors text-sm"
+                                >
+                                    <option value="">Select a member...</option>
+                                </select>
+                                <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-sm"></ion-icon>
+                            </div>
+                            <button 
+                                type="button" 
+                                id="projectFormConfirmAddMember" 
+                                class="px-4 py-2.5 bg-primary hover:bg-primary-hover rounded-xl text-sm font-medium transition-colors"
+                            >
+                                Add
+                            </button>
+                            <button 
+                                type="button" 
+                                id="projectFormCancelAddMember" 
+                                class="px-4 py-2.5 bg-dark-600 hover:bg-dark-500 rounded-xl text-sm font-medium transition-colors"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Selected Members List -->
+                    <div id="projectFormMembersList" class="space-y-2">
+                        <!-- Empty state -->
+                        <p id="projectFormNoMembers" class="text-gray-500 text-sm py-3 text-center">
+                            No team members assigned yet
+                        </p>
+                    </div>
+                    
+                    <!-- Hidden input to store team_ids -->
+                    <input type="hidden" id="projectFormTeamIds" value="">
+                </div>
+                
+                <!-- =================== FILES SECTION =================== -->
+                <div class="border-t border-dark-600 pt-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-sm font-medium text-gray-300 flex items-center gap-2">
+                            <ion-icon name="document-outline" class="text-primary"></ion-icon>
+                            Files & Links
+                        </label>
+                        <button 
+                            type="button"
+                            id="projectFormAddFileBtn"
+                            class="text-primary hover:text-primary-hover text-sm flex items-center gap-1 transition-colors"
+                        >
+                            <ion-icon name="add-circle-outline"></ion-icon>
+                            Add File
+                        </button>
+                    </div>
+                    
+                    <!-- File Input (Hidden by default) -->
+                    <div id="projectFormFileInput" class="mb-3 hidden">
+                        <div class="space-y-2 mb-2">
+                            <input 
+                                type="text"
+                                id="projectFormFileName"
+                                placeholder="File name (e.g., Design Mockup)"
+                                class="w-full px-4 py-2.5 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none text-sm"
+                            >
+                            <input 
+                                type="url"
+                                id="projectFormFileLink"
+                                placeholder="File URL (e.g., https://...)"
+                                class="w-full px-4 py-2.5 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none text-sm"
+                            >
+                        </div>
+                        <div class="flex gap-2">
+                            <button 
+                                type="button" 
+                                id="projectFormConfirmAddFile" 
+                                class="flex-1 py-2 bg-primary hover:bg-primary-hover rounded-xl text-sm font-medium transition-colors"
+                            >
+                                Add File
+                            </button>
+                            <button 
+                                type="button" 
+                                id="projectFormCancelAddFile" 
+                                class="flex-1 py-2 bg-dark-600 hover:bg-dark-500 rounded-xl text-sm font-medium transition-colors"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Added Files List -->
+                    <div id="projectFormFilesList" class="space-y-2">
+                        <!-- Empty state -->
+                        <p id="projectFormNoFiles" class="text-gray-500 text-sm py-3 text-center">
+                            No files attached yet
+                        </p>
+                    </div>
+                    
+                    <!-- Hidden inputs to store file data -->
+                    <input type="hidden" id="projectFormFileLinks" value="">
+                    <input type="hidden" id="projectFormFileNames" value="">
+                </div>
+            </form>
+            
+            <!-- Modal Footer -->
+            <div class="p-5 border-t border-dark-600 flex-shrink-0">
+                <button 
+                    type="submit"
+                    form="projectForm"
+                    id="projectFormSubmit"
+                    class="w-full py-3.5 bg-primary hover:bg-primary-hover rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-colors"
+                >
+                    <span id="projectFormSubmitText">Create Project</span>
+                    <ion-icon name="sync-outline" id="projectFormSpinner" class="text-xl animate-spin hidden"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- ============================================================ -->
+    <!-- =================== ADD MEMBER MODAL ======================= -->
+    <!-- ============================================================ -->
+    <div id="memberModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="memberModalOverlay"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-lg shadow-2xl modal-content">
+                
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-5 border-b border-dark-600">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <ion-icon name="person-outline" class="text-primary"></ion-icon>
+                        <span id="memberModalTitle">Add Team Member</span>
+                    </h2>
+                    <button id="closeMemberModal" class="text-gray-400 hover:text-white p-1 hover:bg-dark-600 rounded-lg transition-colors">
+                        <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                    </button>
+                </div>
+                
+                <!-- Modal Form -->
+                <form id="memberForm" class="p-5 space-y-5">
+                    <input type="hidden" id="memberFormId">
+                    
+                    <!-- Member Name -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            Full Name <span class="text-red-400">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="memberFormName" 
+                            required
+                            class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                            placeholder="e.g., John Doe"
+                        >
+                    </div>
+                    
+                    <!-- Role & Status Row -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Role</label>
+                            <input 
+                                type="text" 
+                                id="memberFormRole"
+                                class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                                placeholder="e.g., Designer"
+                            >
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                            <div class="relative">
+                                <select 
+                                    id="memberFormStatus"
+                                    class="appearance-none w-full px-4 py-3 pr-10 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none cursor-pointer transition-colors"
+                                >
+                                    <option value="Available">Available</option>
+                                    <option value="Busy">Busy</option>
+                                    <option value="On Leave">On Leave</option>
+                                </select>
+                                <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Avatar URL -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Avatar URL</label>
+                        <input 
+                            type="url" 
+                            id="memberFormAvatar"
+                            class="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl focus:border-primary focus:outline-none transition-colors"
+                            placeholder="https://example.com/avatar.jpg"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Leave empty for default avatar</p>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button 
+                            type="submit"
+                            id="memberFormSubmit"
+                            class="w-full py-3.5 bg-primary hover:bg-primary-hover rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-colors"
+                        >
+                            <span id="memberFormSubmitText">Add Member</span>
+                            <ion-icon name="sync-outline" id="memberFormSpinner" class="text-xl animate-spin hidden"></ion-icon>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== MEMBER DETAIL POPUP ==================== -->
+    <!-- ============================================================ -->
+    <div id="memberDetailPopup" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="memberDetailOverlay"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-lg shadow-2xl modal-content max-h-[90vh] overflow-hidden flex flex-col">
+                
+                <!-- Popup Header -->
+                <div class="flex items-center justify-between p-5 border-b border-dark-600 flex-shrink-0">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <ion-icon name="person-outline" class="text-primary"></ion-icon>
+                        <span>Member Details</span>
+                    </h2>
+                    <div class="flex items-center gap-2">
+                        <!-- Edit Button (inside popup) -->
+                        <button 
+                            id="editMemberInPopupBtn"
+                            class="text-gray-400 hover:text-white p-1.5 hover:bg-dark-600 rounded-lg transition-colors"
+                            title="Edit Member"
+                        >
+                            <ion-icon name="create-outline" class="text-lg"></ion-icon>
+                        </button>
+                        <!-- Delete Button -->
+                        <button 
+                            id="deleteMemberInPopupBtn"
+                            class="text-gray-400 hover:text-red-400 p-1.5 hover:bg-red-500/10 rounded-lg transition-colors"
+                            title="Delete Member"
+                        >
+                            <ion-icon name="trash-outline" class="text-lg"></ion-icon>
+                        </button>
+                        <!-- Close Button -->
+                        <button id="closeMemberDetailPopup" class="text-gray-400 hover:text-white p-1.5 hover:bg-dark-600 rounded-lg transition-colors">
+                            <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Popup Content (Scrollable) -->
+                <div class="p-5 overflow-y-auto flex-1">
+                    <!-- Member Info Section -->
+                    <div class="flex items-center gap-4 mb-6">
+                        <img 
+                            id="memberPopupAvatar"
+                            src="" 
+                            alt="Member Avatar"
+                            class="w-20 h-20 rounded-full object-cover border-2 border-dark-500"
+                        >
+                        <div class="flex-1">
+                            <!-- Display Mode -->
+                            <div id="memberPopupDisplayMode">
+                                <h3 id="memberPopupName" class="text-xl font-bold">Member Name</h3>
+                                <p id="memberPopupRole" class="text-gray-400">Role</p>
+                                <span id="memberPopupStatusBadge" class="inline-block mt-2 status-badge text-xs px-2.5 py-1 rounded-full font-semibold">
+                                    Available
+                                </span>
+                            </div>
+                            
+                            <!-- Edit Mode -->
+                            <div id="memberPopupEditMode" class="hidden space-y-3">
+                                <input 
+                                    type="text"
+                                    id="memberPopupNameInput"
+                                    class="w-full px-3 py-2 bg-dark-800 border border-dark-500 rounded-lg focus:border-primary focus:outline-none text-lg font-bold"
+                                    placeholder="Member Name"
+                                >
+                                <input 
+                                    type="text"
+                                    id="memberPopupRoleInput"
+                                    class="w-full px-3 py-2 bg-dark-800 border border-dark-500 rounded-lg focus:border-primary focus:outline-none"
+                                    placeholder="Role"
+                                >
+                                <div class="relative">
+                                    <select 
+                                        id="memberPopupStatusSelect"
+                                        class="appearance-none w-full px-3 py-2 pr-10 bg-dark-800 border border-dark-500 rounded-lg focus:border-primary focus:outline-none cursor-pointer"
+                                    >
+                                        <option value="Available">Available</option>
+                                        <option value="Busy">Busy</option>
+                                        <option value="On Leave">On Leave</option>
+                                    </select>
+                                    <ion-icon name="chevron-down-outline" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></ion-icon>
+                                </div>
+                                <input 
+                                    type="url"
+                                    id="memberPopupAvatarInput"
+                                    class="w-full px-3 py-2 bg-dark-800 border border-dark-500 rounded-lg focus:border-primary focus:outline-none text-sm"
+                                    placeholder="Avatar URL"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Edit Mode Actions -->
+                    <div id="memberPopupEditActions" class="flex gap-2 mb-6 hidden">
+                        <button 
+                            id="saveMemberPopupBtn"
+                            class="flex-1 py-2.5 bg-primary hover:bg-primary-hover rounded-xl font-medium text-white transition-colors flex items-center justify-center gap-2"
+                        >
+                            <ion-icon name="save-outline"></ion-icon>
+                            Save Changes
+                        </button>
+                        <button 
+                            id="cancelMemberPopupEditBtn"
+                            class="flex-1 py-2.5 bg-dark-600 hover:bg-dark-500 rounded-xl font-medium transition-colors"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                    
+                    <!-- Workload Badge -->
+                    <div class="flex items-center gap-2 mb-6 p-3 bg-dark-800 rounded-xl border border-dark-600">
+                        <ion-icon name="briefcase-outline" class="text-primary text-xl"></ion-icon>
+                        <span class="text-gray-400">Active Projects:</span>
+                        <span id="memberPopupWorkload" class="font-bold text-white">0</span>
+                    </div>
+                    
+                    <!-- Assigned Projects Section -->
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                            Assigned Projects
+                        </h4>
+                        
+                        <!-- Empty State -->
+                        <div id="memberPopupNoProjects" class="py-6 text-center hidden">
+                            <ion-icon name="folder-open-outline" class="text-3xl text-gray-600 mb-2"></ion-icon>
+                            <p class="text-gray-500 text-sm">No projects assigned</p>
+                        </div>
+                        
+                        <!-- Projects List -->
+                        <div id="memberPopupProjectsList" class="space-y-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== DESCRIPTION EXPAND MODAL =============== -->
+    <!-- ============================================================ -->
+    <div id="descriptionModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="descriptionModalOverlay"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-3xl shadow-2xl modal-content max-h-[85vh] overflow-hidden flex flex-col">
+                
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-5 border-b border-dark-600 flex-shrink-0">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <ion-icon name="document-text-outline" class="text-primary"></ion-icon>
+                        <span>Project Description</span>
+                    </h2>
+                    <button id="closeDescriptionModal" class="text-gray-400 hover:text-white p-1 hover:bg-dark-600 rounded-lg transition-colors">
+                        <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                    </button>
+                </div>
+                
+                <!-- Modal Content -->
+                <div class="p-5 overflow-y-auto flex-1">
+                    <div id="descriptionModalContent" class="prose prose-invert prose-sm max-w-none">
+                        <!-- Full description HTML goes here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== DISCARD CHANGES MODAL ================== -->
+    <!-- ============================================================ -->
+    <div id="discardModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="discardModalOverlay"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-sm shadow-2xl modal-content p-6 text-center">
+                <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <ion-icon name="alert-outline" class="text-3xl text-yellow-400"></ion-icon>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Discard Changes?</h3>
+                <p class="text-gray-400 mb-6">You have unsaved changes. Are you sure you want to discard them?</p>
+                <div class="flex gap-3">
+                    <button 
+                        id="cancelDiscardBtn"
+                        class="flex-1 py-3 bg-dark-600 hover:bg-dark-500 rounded-xl font-semibold transition-colors"
+                    >
+                        Keep Editing
+                    </button>
+                    <button 
+                        id="confirmDiscardBtn"
+                        class="flex-1 py-3 bg-red-500 hover:bg-red-600 rounded-xl font-semibold transition-colors"
+                    >
+                        Discard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== DELETE CONFIRMATION MODAL ============== -->
+    <!-- ============================================================ -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm" id="deleteModalOverlay"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-dark-700 rounded-2xl border border-dark-600 w-full max-w-sm shadow-2xl modal-content p-6 text-center">
+                <div class="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <ion-icon name="warning-outline" class="text-3xl text-red-400"></ion-icon>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Delete Confirmation</h3>
+                <p id="deleteModalText" class="text-gray-400 mb-6">Are you sure you want to delete this item?</p>
+                <div class="flex gap-3">
+                    <button 
+                        id="cancelDeleteBtn"
+                        class="flex-1 py-3 bg-dark-600 hover:bg-dark-500 rounded-xl font-semibold transition-colors"
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        id="confirmDeleteBtn"
+                        class="flex-1 py-3 bg-red-500 hover:bg-red-600 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2"
+                    >
+                        <span>Delete</span>
+                        <ion-icon name="sync-outline" id="deleteSpinner" class="animate-spin hidden"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== TOAST NOTIFICATION ===================== -->
+    <!-- ============================================================ -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-dark-700 border border-dark-600 px-5 py-4 rounded-xl shadow-2xl z-[60] flex items-center gap-3 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300">
+        <div id="toastIconWrapper" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+            <ion-icon id="toastIcon" name="checkmark-circle-outline" class="text-xl"></ion-icon>
+        </div>
+        <p id="toastMessage" class="text-sm font-medium">Message here</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- =================== SCRIPTS ================================ -->
+    <!-- ============================================================ -->
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
