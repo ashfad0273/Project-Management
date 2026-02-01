@@ -444,10 +444,7 @@ nav {
     transition: all var(--transition-normal);
     position: relative;
     cursor: pointer;
-<<<<<<< HEAD
     overflow: hidden;
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     &::after {
         content: '';
@@ -484,11 +481,6 @@ nav {
             height: 3px;
             background: linear-gradient(90deg, var(--error), #dc2626);
             border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-<<<<<<< HEAD
-=======
-            display:none;
-
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         }
         
         &:hover {
@@ -510,11 +502,6 @@ nav {
             height: 3px;
             background: linear-gradient(90deg, var(--warning), #d97706);
             border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-<<<<<<< HEAD
-=======
-            display:none;
-
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         }
     }
     
@@ -531,10 +518,6 @@ nav {
             height: 3px;
             background: linear-gradient(90deg, var(--success), #059669);
             border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-<<<<<<< HEAD
-=======
-            display:none;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         }
         
         &:hover {
@@ -1884,7 +1867,6 @@ input:autofill {
         pointer-events: none;
         z-index: 1;
     }
-<<<<<<< HEAD
 }
 
 /* ============================================================ */
@@ -2561,6 +2543,4 @@ input:autofill {
     background: var(--primary);
     border-radius: 50%;
     box-shadow: 0 0 0 2px var(--dark-700);
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }

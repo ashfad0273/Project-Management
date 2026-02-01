@@ -14,7 +14,6 @@ const Util = {
     PROJECT_STATUSES: ['Active', 'On Hold', 'Completed', 'Cancelled'],
     
     /**
-<<<<<<< HEAD
      * Terminal statuses (project is finished)
      */
     TERMINAL_STATUSES: ['Completed', 'Cancelled'],
@@ -25,8 +24,6 @@ const Util = {
     PAUSED_STATUS: 'On Hold',
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Member Status Options
      */
     MEMBER_STATUSES: ['Available', 'Busy', 'On Leave'],
@@ -42,7 +39,6 @@ const Util = {
     CLIENT_MOODS: ['Curious', 'Happy', 'Neutral', 'Concerned', 'Upset'],
     
     /**
-<<<<<<< HEAD
      * User Roles
      */
     USER_ROLES: ['admin', 'member', 'client'],
@@ -53,8 +49,6 @@ const Util = {
     USER_STATUSES: ['active', 'disabled'],
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Mood Emoji Map
      */
     MOOD_EMOJIS: {
@@ -75,7 +69,6 @@ const Util = {
         'Urgent': '🔴'
     },
     
-<<<<<<< HEAD
     /**
      * Session duration in milliseconds (24 hours)
      */
@@ -204,19 +197,13 @@ const Util = {
         return classes[role] || 'bg-gray-500/20 text-gray-400 border-gray-500/30';
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== 🆔 ID GENERATION =======================
     // ============================================================
     
     /**
      * Generate a unique ID with prefix
-<<<<<<< HEAD
      * @param {string} prefix - 'p' for projects, 'm' for members, 'u' for users
-=======
-     * @param {string} prefix - 'p' for projects, 'm' for members
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * @returns {string} Unique ID
      */
     generateId(prefix = 'id') {
@@ -276,7 +263,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Get member by email (case-insensitive)
      * @param {string} email - Email to find
      * @param {Array} members - Array of member objects
@@ -291,8 +277,6 @@ const Util = {
     },
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Get multiple members by their IDs
      * @param {string[]} memberIds - Array of member IDs
      * @param {Array} members - Array of all member objects
@@ -350,7 +334,6 @@ const Util = {
         });
     },
     
-<<<<<<< HEAD
     /**
      * Get active projects assigned to a member
      * @param {string} memberId - Member ID
@@ -362,8 +345,6 @@ const Util = {
             .filter(p => p.status === 'Active');
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== 📁 FILE MAPPING ========================
     // ============================================================
@@ -470,7 +451,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Format date with time
      * @param {string} dateStr - ISO date string
      * @returns {string} Formatted date and time
@@ -496,8 +476,6 @@ const Util = {
     },
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Format date to YYYY-MM-DD for input fields
      * @param {string|Date} date - Date to format
      * @returns {string} YYYY-MM-DD format
@@ -585,7 +563,6 @@ const Util = {
         return !this.isDateAfter(startDate, deadline);
     },
     
-<<<<<<< HEAD
     /**
      * Add days to a date
      * @param {string|Date} date - Starting date
@@ -610,27 +587,17 @@ const Util = {
         return d;
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== ⏱️ TIMER CALCULATIONS ==================
     // ============================================================
     
     /**
      * Calculate time remaining until deadline (in milliseconds)
-<<<<<<< HEAD
      * Does NOT account for pause - use getEffectiveTimeRemaining for that
      * @param {string} deadline - Deadline date string
      * @returns {number} Milliseconds remaining (negative if overdue)
      */
     calculateTimeRemaining(deadline) {
-=======
-     * @param {string} deadline - Deadline date string
-     * @param {number} pausedDuration - Total paused time in ms (optional)
-     * @returns {number} Milliseconds remaining (negative if overdue)
-     */
-    calculateTimeRemaining(deadline, pausedDuration = 0) {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         if (!deadline) return 0;
         
         const deadlineDate = this.parseDate(deadline);
@@ -640,7 +607,6 @@ const Util = {
         deadlineDate.setHours(23, 59, 59, 999);
         
         const now = new Date();
-<<<<<<< HEAD
         return deadlineDate.getTime() - now.getTime();
     },
     
@@ -673,13 +639,6 @@ const Util = {
         
         // For active projects, calculate normally
         return this.calculateTimeRemaining(project.deadline);
-=======
-        
-        // Add paused duration to effective deadline
-        const effectiveDeadline = new Date(deadlineDate.getTime() + pausedDuration);
-        
-        return effectiveDeadline.getTime() - now.getTime();
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     /**
@@ -699,7 +658,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Calculate total time taken for completed/cancelled projects
      * @param {Object} project - Project object
      * @returns {number} Milliseconds from start to completion
@@ -716,8 +674,6 @@ const Util = {
     },
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Calculate timeline progress percentage
      * @param {string} startDate - Start date
      * @param {string} deadline - Deadline date
@@ -746,31 +702,18 @@ const Util = {
      * Check if a project is overdue
      * @param {string} deadline - Deadline date string
      * @param {string} status - Project status
-<<<<<<< HEAD
      * @returns {boolean} True if overdue
      */
     isOverdue(deadline, status) {
         // Terminal states are never considered overdue
         if (this.isTerminalStatus(status)) return false;
-=======
-     * @param {number} pausedDuration - Total paused time in ms (optional)
-     * @returns {boolean} True if overdue
-     */
-    isOverdue(deadline, status, pausedDuration = 0) {
-        // Terminal states are never considered overdue
-        if (status === 'Completed' || status === 'Cancelled') return false;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         
         // On Hold projects are not considered overdue
         if (status === 'On Hold') return false;
         
         if (!deadline) return false;
         
-<<<<<<< HEAD
         const remaining = this.calculateTimeRemaining(deadline);
-=======
-        const remaining = this.calculateTimeRemaining(deadline, pausedDuration);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         return remaining < 0;
     },
     
@@ -789,19 +732,13 @@ const Util = {
         if (status === 'On Hold') return 'paused';
         
         // Check if overdue
-<<<<<<< HEAD
         if (this.isOverdue(project.deadline, status)) {
-=======
-        const pausedDuration = parseInt(project.paused_duration) || 0;
-        if (this.isOverdue(project.deadline, status, pausedDuration)) {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             return 'overdue';
         }
         
         return 'active';
     },
     
-<<<<<<< HEAD
     /**
      * Get timer display label based on state
      * @param {string} timerState - Timer state from getTimerState()
@@ -834,22 +771,14 @@ const Util = {
         return icons[timerState] || 'timer-outline';
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== ⏸️ PAUSE LOGIC =========================
     // ============================================================
     
     /**
-<<<<<<< HEAD
      * Calculate how long a project has been paused (current pause only)
      * @param {string} statusChangedAt - ISO timestamp when status changed to "On Hold"
      * @returns {number} Milliseconds paused (current pause session)
-=======
-     * Calculate how long a project has been paused
-     * @param {string} statusChangedAt - ISO timestamp when status changed to "On Hold"
-     * @returns {number} Milliseconds paused
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      */
     calculateCurrentPauseDuration(statusChangedAt) {
         if (!statusChangedAt) return 0;
@@ -862,7 +791,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Get total paused duration including current pause if applicable
      * @param {Object} project - Project object
      * @returns {number} Total milliseconds paused
@@ -883,10 +811,6 @@ const Util = {
     /**
      * Calculate extended deadline after resuming from pause
      * @param {string} originalDeadline - Original deadline date (YYYY-MM-DD)
-=======
-     * Calculate extended deadline after resuming from pause
-     * @param {string} originalDeadline - Original deadline date
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * @param {number} pausedDuration - Total paused time in ms
      * @returns {string} New deadline in YYYY-MM-DD format
      */
@@ -901,7 +825,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Calculate pause extension when resuming project
      * @param {Object} project - Project with status changing from "On Hold" to "Active"
      * @returns {Object} { currentPauseDuration, newTotalPausedMs, extendedDeadline }
@@ -962,13 +885,6 @@ const Util = {
      * @returns {string} Long form (e.g., "2 days, 5 hours, 30 minutes")
      */
     formatPausedDurationLong(ms) {
-=======
-     * Format paused duration for display
-     * @param {number} ms - Milliseconds paused
-     * @returns {string} Human readable string (e.g., "2 days, 5 hours")
-     */
-    formatPausedDuration(ms) {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         if (!ms || ms <= 0) return 'No time';
         
         const seconds = Math.floor(ms / 1000);
@@ -976,7 +892,6 @@ const Util = {
         const hours = Math.floor(minutes / 60);
         const days = Math.floor(hours / 24);
         
-<<<<<<< HEAD
         const remainingHours = hours % 24;
         const remainingMinutes = minutes % 60;
         
@@ -1000,23 +915,6 @@ const Util = {
         if (!project) return false;
         const totalPaused = parseFloat(project.total_paused_ms) || 0;
         return totalPaused > 0 || project.status === 'On Hold';
-=======
-        if (days > 0) {
-            const remainingHours = hours % 24;
-            return `${days}d ${remainingHours}h`;
-        }
-        
-        if (hours > 0) {
-            const remainingMinutes = minutes % 60;
-            return `${hours}h ${remainingMinutes}m`;
-        }
-        
-        if (minutes > 0) {
-            return `${minutes}m`;
-        }
-        
-        return `${seconds}s`;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     // ============================================================
@@ -1040,11 +938,7 @@ const Util = {
         
         const pad = (num) => String(num).padStart(2, '0');
         
-<<<<<<< HEAD
         const formatted = `${isNegative ? '-' : ''}${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-=======
-        const formatted = `${isNegative ? '-' : ''}${pad(days)} : ${pad(hours)} : ${pad(minutes)} : ${pad(seconds)}`;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         
         return {
             days: pad(days),
@@ -1132,11 +1026,7 @@ const Util = {
      * @returns {boolean}
      */
     isTerminalStatus(status) {
-<<<<<<< HEAD
         return this.TERMINAL_STATUSES.includes(status);
-=======
-        return status === 'Completed' || status === 'Cancelled';
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     /**
@@ -1145,7 +1035,6 @@ const Util = {
      * @returns {boolean}
      */
     isPausedStatus(status) {
-<<<<<<< HEAD
         return status === this.PAUSED_STATUS;
     },
     
@@ -1171,9 +1060,6 @@ const Util = {
             'Cancelled': 'close-circle-outline'
         };
         return icons[status] || 'ellipse-outline';
-=======
-        return status === 'On Hold';
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     // ============================================================
@@ -1211,11 +1097,7 @@ const Util = {
      */
     getUrgencyDisplay(urgency) {
         const icon = this.getUrgencyIcon(urgency);
-<<<<<<< HEAD
         return `${icon} ${urgency || 'Medium'}`;
-=======
-        return `${icon} ${urgency}`;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     /**
@@ -1229,7 +1111,6 @@ const Util = {
         return (order[a] || 0) - (order[b] || 0);
     },
     
-<<<<<<< HEAD
     /**
      * Get urgency level index (for sorting)
      * @param {string} urgency - Urgency level
@@ -1240,8 +1121,6 @@ const Util = {
         return order[urgency] || 1;
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== 😊 MOOD HELPERS ========================
     // ============================================================
@@ -1278,11 +1157,7 @@ const Util = {
      */
     getMoodDisplay(mood) {
         const emoji = this.getMoodEmoji(mood);
-<<<<<<< HEAD
         return `${emoji} ${mood || 'Neutral'}`;
-=======
-        return `${emoji} ${mood}`;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     },
     
     // ============================================================
@@ -1329,11 +1204,7 @@ const Util = {
         for (let i = 0; i < str.length; i++) {
             const char = str.charCodeAt(i);
             hash = ((hash << 5) - hash) + char;
-<<<<<<< HEAD
             hash = hash & hash;
-=======
-            hash = hash & hash; // Convert to 32bit integer
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         }
         return hash;
     },
@@ -1429,7 +1300,6 @@ const Util = {
         return '';
     },
     
-<<<<<<< HEAD
     /**
      * Validate email format
      * @param {string} email - Email to validate
@@ -1451,8 +1321,6 @@ const Util = {
         return email.toLowerCase().trim();
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== ⏳ DEBOUNCE & THROTTLE =================
     // ============================================================
@@ -1493,20 +1361,6 @@ const Util = {
     // ============================================================
     
     /**
-<<<<<<< HEAD
-=======
-     * Validate email format
-     * @param {string} email - Email to validate
-     * @returns {boolean} True if valid
-     */
-    isValidEmail(email) {
-        if (!email) return false;
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    },
-    
-    /**
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Validate URL format
      * @param {string} url - URL to validate
      * @returns {boolean} True if valid
@@ -1544,7 +1398,6 @@ const Util = {
         };
     },
     
-<<<<<<< HEAD
     /**
      * Validate project data
      * @param {Object} project - Project to validate
@@ -1611,8 +1464,6 @@ const Util = {
         };
     },
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // ============================================================
     // =================== 🔢 NUMBER HELPERS ======================
     // ============================================================
@@ -1687,18 +1538,10 @@ const Util = {
             const aVal = a[key];
             const bVal = b[key];
             
-<<<<<<< HEAD
-=======
-            // Handle null/undefined
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             if (aVal == null && bVal == null) return 0;
             if (aVal == null) return ascending ? 1 : -1;
             if (bVal == null) return ascending ? -1 : 1;
             
-<<<<<<< HEAD
-=======
-            // Compare
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             let comparison;
             if (typeof aVal === 'string' && typeof bVal === 'string') {
                 comparison = aVal.localeCompare(bVal);
@@ -1711,7 +1554,6 @@ const Util = {
     },
     
     /**
-<<<<<<< HEAD
      * Sort projects by urgency and deadline
      * @param {Array} projects - Projects to sort
      * @returns {Array} Sorted projects
@@ -1741,8 +1583,6 @@ const Util = {
     },
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Group array of objects by key
      * @param {Array} arr - Array to group
      * @param {string} key - Key to group by
@@ -1856,7 +1696,6 @@ const Util = {
     },
     
     // ============================================================
-<<<<<<< HEAD
     // =================== 📊 STATISTICS ==========================
     // ============================================================
     
@@ -1913,8 +1752,6 @@ const Util = {
     },
     
     // ============================================================
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // =================== 🎲 MISC HELPERS ========================
     // ============================================================
     
@@ -1937,10 +1774,6 @@ const Util = {
             await navigator.clipboard.writeText(text);
             return true;
         } catch {
-<<<<<<< HEAD
-=======
-            // Fallback for older browsers
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             try {
                 const textarea = document.createElement('textarea');
                 textarea.value = text;
@@ -1979,7 +1812,6 @@ const Util = {
      */
     isTouchDevice() {
         return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-<<<<<<< HEAD
     },
     
     /**
@@ -2037,8 +1869,6 @@ const Util = {
         if (diffDays < -1) return `${Math.abs(diffDays)} days ago`;
         
         return this.formatDate(dateStr);
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
 };
 

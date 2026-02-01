@@ -4,15 +4,6 @@
 
 const CONFIG = {
     /**
-<<<<<<< HEAD
-=======
-     * 🔑 Agency Key for authentication
-     * Change this to your preferred password
-     */
-    AGENCY_KEY: 'squidx2024',
-    
-    /**
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Timer update interval in milliseconds
      */
     TIMER_INTERVAL: 1000,
@@ -23,14 +14,11 @@ const CONFIG = {
     AUTO_SAVE_DELAY: 2000,
     
     /**
-<<<<<<< HEAD
      * Session check interval (every 5 minutes)
      */
     SESSION_CHECK_INTERVAL: 5 * 60 * 1000,
     
     /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
      * Storage keys
      */
     STORAGE: {
@@ -44,7 +32,6 @@ const CONFIG = {
 // ============================================================
 
 const STATE = {
-<<<<<<< HEAD
     // =================== AUTH STATE ===================
     isAuthenticated: false,
     user: null,           // { user_id, email, role, linked_project_id, status }
@@ -53,27 +40,15 @@ const STATE = {
     sessionCheckInterval: null,
     
     // =================== DATA STATE ===================
-=======
-    // Project Modal - Temporary data for team members and files
-    modalTeamIds: [],      // Array of member IDs selected in modal
-    modalFiles: [],        // Array of {name, link} objects for files
-
-    // Data
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     projects: [],
     members: [],
     filteredProjects: [],
     
-<<<<<<< HEAD
     // =================== NAVIGATION STATE ===================
-=======
-    // Navigation
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     currentPage: 'dashboard',
     currentProjectId: null,
     currentMemberId: null,
     
-<<<<<<< HEAD
     // =================== UI STATE ===================
     isLoading: false,
     isEditMode: false,
@@ -98,31 +73,6 @@ const STATE = {
     // =================== MODAL CONTEXTS ===================
     deleteContext: null,
     discardCallback: null
-=======
-    // UI State
-    isLoading: false,
-    isAuthenticated: false,
-    isEditMode: false,
-    hasUnsavedChanges: false,
-    
-    // Original data for cancel/revert
-    originalProjectData: null,
-    originalMemberData: null,
-    
-    // Timers
-    timerIntervals: {}, // { projectId: intervalId }
-    dashboardTimerInterval: null,
-    
-    // Quill editors
-    quillEditor: null, // For project modal
-    quillDetailEditor: null, // For project detail page
-    
-    // Delete context
-    deleteContext: null, // { type: 'project' | 'member', id: string, name: string }
-    
-    // Discard context
-    discardCallback: null // Function to call after discard confirmation
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 };
 
 // ============================================================
@@ -135,7 +85,6 @@ const DOM = {};
  * Initialize DOM references after DOMContentLoaded
  */
 function initDOMReferences() {
-<<<<<<< HEAD
     // =================== AUTH ===================
     DOM.authOverlay = document.getElementById('authOverlay');
     DOM.authForm = document.getElementById('authForm');
@@ -150,20 +99,10 @@ function initDOMReferences() {
     DOM.authSpinner = document.getElementById('authSpinner');
     
     // =================== MAIN APP ===================
-=======
-    // Auth
-    DOM.authOverlay = document.getElementById('authOverlay');
-    DOM.authForm = document.getElementById('authForm');
-    DOM.authKeyInput = document.getElementById('authKeyInput');
-    DOM.authError = document.getElementById('authError');
-    
-    // Main App
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.mainApp = document.getElementById('mainApp');
     DOM.pageContainer = document.getElementById('pageContainer');
     DOM.loadingState = document.getElementById('loadingState');
     
-<<<<<<< HEAD
     // =================== NAVIGATION ===================
     DOM.navLinks = document.getElementById('navLinks');
     DOM.refreshBtn = document.getElementById('refreshBtn');
@@ -173,19 +112,10 @@ function initDOMReferences() {
     DOM.userDisplayRole = document.getElementById('userDisplayRole');
     
     // =================== PAGES ===================
-=======
-    // Navigation
-    DOM.navLinks = document.querySelectorAll('.nav-link');
-    DOM.refreshBtn = document.getElementById('refreshBtn');
-    DOM.logoutBtn = document.getElementById('logoutBtn');
-    
-    // Pages
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.pageDashboard = document.getElementById('pageDashboard');
     DOM.pageMembers = document.getElementById('pageMembers');
     DOM.pageProjectDetail = document.getElementById('pageProjectDetail');
     
-<<<<<<< HEAD
     // =================== DASHBOARD ===================
     DOM.dashboardTitle = document.getElementById('dashboardTitle');
     DOM.dashboardSubtitle = document.getElementById('dashboardSubtitle');
@@ -193,12 +123,6 @@ function initDOMReferences() {
     DOM.statusFilter = document.getElementById('statusFilter');
     DOM.urgencyFilter = document.getElementById('urgencyFilter');
     DOM.filterBar = document.getElementById('filterBar');
-=======
-    // Dashboard
-    DOM.searchInput = document.getElementById('searchInput');
-    DOM.statusFilter = document.getElementById('statusFilter');
-    DOM.urgencyFilter = document.getElementById('urgencyFilter');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.statsBar = document.getElementById('statsBar');
     DOM.statTotal = document.getElementById('statTotal');
     DOM.statActive = document.getElementById('statActive');
@@ -207,18 +131,11 @@ function initDOMReferences() {
     DOM.statUrgent = document.getElementById('statUrgent');
     DOM.projectsGrid = document.getElementById('projectsGrid');
     DOM.emptyProjectsState = document.getElementById('emptyProjectsState');
-<<<<<<< HEAD
     DOM.emptyProjectsText = document.getElementById('emptyProjectsText');
     DOM.noResultsState = document.getElementById('noResultsState');
     DOM.addProjectBtn = document.getElementById('addProjectBtn');
     
     // =================== MEMBERS PAGE ===================
-=======
-    DOM.noResultsState = document.getElementById('noResultsState');
-    DOM.addProjectBtn = document.getElementById('addProjectBtn');
-    
-    // Members Page
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.membersGrid = document.getElementById('membersGrid');
     DOM.emptyMembersState = document.getElementById('emptyMembersState');
     DOM.memberStatTotal = document.getElementById('memberStatTotal');
@@ -227,37 +144,24 @@ function initDOMReferences() {
     DOM.memberStatOnLeave = document.getElementById('memberStatOnLeave');
     DOM.addMemberBtn = document.getElementById('addMemberBtn');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - HEADER ===================
     DOM.backToDashboardBtn = document.getElementById('backToDashboardBtn');
     DOM.clientProjectHeader = document.getElementById('clientProjectHeader');
     DOM.projectActions = document.getElementById('projectActions');
     DOM.readOnlyBadge = document.getElementById('readOnlyBadge');
-=======
-    // Project Detail - Header
-    DOM.backToDashboardBtn = document.getElementById('backToDashboardBtn');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.editProjectBtn = document.getElementById('editProjectBtn');
     DOM.cancelEditBtn = document.getElementById('cancelEditBtn');
     DOM.saveProjectBtn = document.getElementById('saveProjectBtn');
     DOM.deleteProjectBtn = document.getElementById('deleteProjectBtn');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - CONTENT ===================
-=======
-    // Project Detail - Content
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectNameDisplay = document.getElementById('projectNameDisplay');
     DOM.projectNameInput = document.getElementById('projectNameInput');
     DOM.projectStatusBadge = document.getElementById('projectStatusBadge');
     DOM.projectUrgencyBadge = document.getElementById('projectUrgencyBadge');
     DOM.projectMoodBadge = document.getElementById('projectMoodBadge');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - DESCRIPTION ===================
-=======
-    // Project Detail - Description
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.expandDescriptionBtn = document.getElementById('expandDescriptionBtn');
     DOM.descriptionDisplay = document.getElementById('descriptionDisplay');
     DOM.descriptionContent = document.getElementById('descriptionContent');
@@ -265,22 +169,14 @@ function initDOMReferences() {
     DOM.descriptionEditorWrapper = document.getElementById('descriptionEditorWrapper');
     DOM.descriptionEditor = document.getElementById('descriptionEditor');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - META FIELDS (DISPLAY) ===================
-=======
-    // Project Detail - Meta Fields (Display)
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectStatusDisplay = document.getElementById('projectStatusDisplay');
     DOM.projectMoodDisplay = document.getElementById('projectMoodDisplay');
     DOM.projectStartDateDisplay = document.getElementById('projectStartDateDisplay');
     DOM.projectDeadlineDisplay = document.getElementById('projectDeadlineDisplay');
     DOM.projectUrgencyDisplay = document.getElementById('projectUrgencyDisplay');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - META FIELDS (EDIT) ===================
-=======
-    // Project Detail - Meta Fields (Edit)
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectStatusEditWrapper = document.getElementById('projectStatusEditWrapper');
     DOM.projectStatusSelect = document.getElementById('projectStatusSelect');
     DOM.projectMoodEditWrapper = document.getElementById('projectMoodEditWrapper');
@@ -290,7 +186,6 @@ function initDOMReferences() {
     DOM.projectUrgencyEditWrapper = document.getElementById('projectUrgencyEditWrapper');
     DOM.projectUrgencySelect = document.getElementById('projectUrgencySelect');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - TIMER ===================
     DOM.timerIconWrapper = document.getElementById('timerIconWrapper');
     DOM.timerLabel = document.getElementById('timerLabel');
@@ -299,33 +194,19 @@ function initDOMReferences() {
     DOM.overdueBadge = document.getElementById('overdueBadge');
     DOM.completedBadge = document.getElementById('completedBadge');
     DOM.cancelledBadge = document.getElementById('cancelledBadge');
-=======
-    // Project Detail - Timer
-    DOM.timerLabel = document.getElementById('timerLabel');
-    DOM.timerStateLabel = document.getElementById('timerStateLabel');
-    DOM.pausedBadge = document.getElementById('pausedBadge');
-    DOM.completedBadge = document.getElementById('completedBadge');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.timerCountdown = document.getElementById('timerCountdown');
     DOM.timerDays = document.getElementById('timerDays');
     DOM.timerHours = document.getElementById('timerHours');
     DOM.timerMinutes = document.getElementById('timerMinutes');
     DOM.timerSeconds = document.getElementById('timerSeconds');
-<<<<<<< HEAD
     DOM.pauseInfoSection = document.getElementById('pauseInfoSection');
     DOM.pauseDurationDisplay = document.getElementById('pauseDurationDisplay');
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.timelineStartLabel = document.getElementById('timelineStartLabel');
     DOM.timelineEndLabel = document.getElementById('timelineEndLabel');
     DOM.timelineProgress = document.getElementById('timelineProgress');
     DOM.timelinePercentage = document.getElementById('timelinePercentage');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - TEAM ===================
-=======
-    // Project Detail - Team
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.addTeamMemberBtn = document.getElementById('addTeamMemberBtn');
     DOM.teamMemberSelector = document.getElementById('teamMemberSelector');
     DOM.teamMemberSelect = document.getElementById('teamMemberSelect');
@@ -334,11 +215,7 @@ function initDOMReferences() {
     DOM.emptyTeamState = document.getElementById('emptyTeamState');
     DOM.teamMembersList = document.getElementById('teamMembersList');
     
-<<<<<<< HEAD
     // =================== PROJECT DETAIL - FILES ===================
-=======
-    // Project Detail - Files
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.addFileBtn = document.getElementById('addFileBtn');
     DOM.fileInputSection = document.getElementById('fileInputSection');
     DOM.fileNameInput = document.getElementById('fileNameInput');
@@ -348,11 +225,7 @@ function initDOMReferences() {
     DOM.emptyFilesState = document.getElementById('emptyFilesState');
     DOM.filesList = document.getElementById('filesList');
     
-<<<<<<< HEAD
     // =================== PROJECT MODAL ===================
-=======
-    // Project Modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectModal = document.getElementById('projectModal');
     DOM.projectModalOverlay = document.getElementById('projectModalOverlay');
     DOM.projectModalTitle = document.getElementById('projectModalTitle');
@@ -372,11 +245,7 @@ function initDOMReferences() {
     DOM.projectFormSubmitText = document.getElementById('projectFormSubmitText');
     DOM.projectFormSpinner = document.getElementById('projectFormSpinner');
     
-<<<<<<< HEAD
     // =================== PROJECT MODAL - TEAM ===================
-=======
-    // Project Modal - Team Members
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectFormAddMemberBtn = document.getElementById('projectFormAddMemberBtn');
     DOM.projectFormMemberSelector = document.getElementById('projectFormMemberSelector');
     DOM.projectFormMemberSelect = document.getElementById('projectFormMemberSelect');
@@ -385,13 +254,8 @@ function initDOMReferences() {
     DOM.projectFormMembersList = document.getElementById('projectFormMembersList');
     DOM.projectFormNoMembers = document.getElementById('projectFormNoMembers');
     DOM.projectFormTeamIds = document.getElementById('projectFormTeamIds');
-<<<<<<< HEAD
     
     // =================== PROJECT MODAL - FILES ===================
-=======
-
-    // Project Modal - Files
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectFormAddFileBtn = document.getElementById('projectFormAddFileBtn');
     DOM.projectFormFileInput = document.getElementById('projectFormFileInput');
     DOM.projectFormFileName = document.getElementById('projectFormFileName');
@@ -403,11 +267,7 @@ function initDOMReferences() {
     DOM.projectFormFileLinks = document.getElementById('projectFormFileLinks');
     DOM.projectFormFileNames = document.getElementById('projectFormFileNames');
     
-<<<<<<< HEAD
     // =================== MEMBER MODAL ===================
-=======
-    // Member Modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberModal = document.getElementById('memberModal');
     DOM.memberModalOverlay = document.getElementById('memberModalOverlay');
     DOM.memberModalTitle = document.getElementById('memberModalTitle');
@@ -415,10 +275,7 @@ function initDOMReferences() {
     DOM.memberForm = document.getElementById('memberForm');
     DOM.memberFormId = document.getElementById('memberFormId');
     DOM.memberFormName = document.getElementById('memberFormName');
-<<<<<<< HEAD
     DOM.memberFormEmail = document.getElementById('memberFormEmail');
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberFormRole = document.getElementById('memberFormRole');
     DOM.memberFormStatus = document.getElementById('memberFormStatus');
     DOM.memberFormAvatar = document.getElementById('memberFormAvatar');
@@ -426,11 +283,7 @@ function initDOMReferences() {
     DOM.memberFormSubmitText = document.getElementById('memberFormSubmitText');
     DOM.memberFormSpinner = document.getElementById('memberFormSpinner');
     
-<<<<<<< HEAD
     // =================== MEMBER DETAIL POPUP ===================
-=======
-    // Member Detail Popup
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberDetailPopup = document.getElementById('memberDetailPopup');
     DOM.memberDetailOverlay = document.getElementById('memberDetailOverlay');
     DOM.closeMemberDetailPopup = document.getElementById('closeMemberDetailPopup');
@@ -440,18 +293,12 @@ function initDOMReferences() {
     DOM.memberPopupDisplayMode = document.getElementById('memberPopupDisplayMode');
     DOM.memberPopupName = document.getElementById('memberPopupName');
     DOM.memberPopupRole = document.getElementById('memberPopupRole');
-<<<<<<< HEAD
     DOM.memberPopupEmail = document.getElementById('memberPopupEmail');
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberPopupStatusBadge = document.getElementById('memberPopupStatusBadge');
     DOM.memberPopupEditMode = document.getElementById('memberPopupEditMode');
     DOM.memberPopupNameInput = document.getElementById('memberPopupNameInput');
     DOM.memberPopupRoleInput = document.getElementById('memberPopupRoleInput');
-<<<<<<< HEAD
     DOM.memberPopupEmailInput = document.getElementById('memberPopupEmailInput');
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberPopupStatusSelect = document.getElementById('memberPopupStatusSelect');
     DOM.memberPopupAvatarInput = document.getElementById('memberPopupAvatarInput');
     DOM.memberPopupEditActions = document.getElementById('memberPopupEditActions');
@@ -461,31 +308,19 @@ function initDOMReferences() {
     DOM.memberPopupNoProjects = document.getElementById('memberPopupNoProjects');
     DOM.memberPopupProjectsList = document.getElementById('memberPopupProjectsList');
     
-<<<<<<< HEAD
     // =================== DESCRIPTION MODAL ===================
-=======
-    // Description Modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.descriptionModal = document.getElementById('descriptionModal');
     DOM.descriptionModalOverlay = document.getElementById('descriptionModalOverlay');
     DOM.closeDescriptionModal = document.getElementById('closeDescriptionModal');
     DOM.descriptionModalContent = document.getElementById('descriptionModalContent');
     
-<<<<<<< HEAD
     // =================== DISCARD MODAL ===================
-=======
-    // Discard Modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.discardModal = document.getElementById('discardModal');
     DOM.discardModalOverlay = document.getElementById('discardModalOverlay');
     DOM.cancelDiscardBtn = document.getElementById('cancelDiscardBtn');
     DOM.confirmDiscardBtn = document.getElementById('confirmDiscardBtn');
     
-<<<<<<< HEAD
     // =================== DELETE MODAL ===================
-=======
-    // Delete Modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.deleteModal = document.getElementById('deleteModal');
     DOM.deleteModalOverlay = document.getElementById('deleteModalOverlay');
     DOM.deleteModalText = document.getElementById('deleteModalText');
@@ -493,15 +328,11 @@ function initDOMReferences() {
     DOM.confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
     DOM.deleteSpinner = document.getElementById('deleteSpinner');
     
-<<<<<<< HEAD
     // =================== SESSION EXPIRED MODAL ===================
     DOM.sessionExpiredModal = document.getElementById('sessionExpiredModal');
     DOM.sessionExpiredLoginBtn = document.getElementById('sessionExpiredLoginBtn');
     
     // =================== TOAST ===================
-=======
-    // Toast
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.toast = document.getElementById('toast');
     DOM.toastIconWrapper = document.getElementById('toastIconWrapper');
     DOM.toastIcon = document.getElementById('toastIcon');
@@ -513,7 +344,6 @@ function initDOMReferences() {
 // ============================================================
 
 /**
-<<<<<<< HEAD
  * Check if user is authenticated on page load
  */
 async function checkAuth() {
@@ -541,23 +371,10 @@ async function checkAuth() {
         if (authResult.needsReauth) {
             showSessionExpiredModal();
         }
-=======
- * Check if user is authenticated
- */
-function checkAuth() {
-    const isAuth = localStorage.getItem(CONFIG.STORAGE.AUTH) === 'true';
-    if (isAuth) {
-        STATE.isAuthenticated = true;
-        showMainApp();
-    } else {
-        DOM.authOverlay.classList.remove('hidden');
-        setTimeout(() => DOM.authKeyInput.focus(), 100);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
 }
 
 /**
-<<<<<<< HEAD
  * Handle login form submission
  * @param {Event} e - Submit event
  */
@@ -608,36 +425,10 @@ function handleLogout() {
     stopAllTimers();
     stopSessionCheck();
     
-=======
- * Attempt to login with provided key
- * @param {string} key - Agency key
- * @returns {boolean} Success
- */
-function login(key) {
-    if (key === CONFIG.AGENCY_KEY) {
-        localStorage.setItem(CONFIG.STORAGE.AUTH, 'true');
-        STATE.isAuthenticated = true;
-        showMainApp();
-        return true;
-    }
-    return false;
-}
-
-/**
- * Logout and clear session
- */
-function logout() {
-    localStorage.removeItem(CONFIG.STORAGE.AUTH);
-    STATE.isAuthenticated = false;
-    STATE.projects = [];
-    STATE.members = [];
-    stopAllTimers();
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     window.location.reload();
 }
 
 /**
-<<<<<<< HEAD
  * Show auth screen
  */
 function showAuthScreen() {
@@ -648,14 +439,10 @@ function showAuthScreen() {
 
 /**
  * Show main app
-=======
- * Show main application after authentication
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
  */
 function showMainApp() {
     DOM.authOverlay.classList.add('hidden');
     DOM.mainApp.classList.remove('hidden');
-<<<<<<< HEAD
     
     // Update user info in nav
     updateUserInfoDisplay();
@@ -828,11 +615,6 @@ function handleSessionExpiredLogin() {
 // Make handleSessionExpired available globally for API
 window.handleSessionExpired = handleSessionExpired;
 
-=======
-    initApp();
-}
-
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 // ============================================================
 // =================== 🚀 INITIALIZATION ======================
 // ============================================================
@@ -843,22 +625,14 @@ window.handleSessionExpired = handleSessionExpired;
 async function initApp() {
     showLoading(true);
     
-<<<<<<< HEAD
     // Initialize Quill editor
     initQuillEditor();
     
     // Load data based on role
-=======
-    // Initialize Quill editor for project modal
-    initQuillEditor();
-    
-    // Load data
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     await loadAllData();
     
     showLoading(false);
     
-<<<<<<< HEAD
     // Navigate based on role
     if (STATE.role === 'client') {
         // Client goes directly to their linked project
@@ -872,10 +646,6 @@ async function initApp() {
         // Admin and member go to dashboard
         navigateTo('dashboard');
     }
-=======
-    // Navigate to dashboard
-    navigateTo('dashboard');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
@@ -897,10 +667,6 @@ function initQuillEditor() {
             }
         });
         
-<<<<<<< HEAD
-=======
-        // Sync content to hidden input
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         STATE.quillEditor.on('text-change', () => {
             DOM.projectFormDescription.value = STATE.quillEditor.root.innerHTML;
         });
@@ -928,11 +694,7 @@ function initDetailQuillEditor() {
 }
 
 /**
-<<<<<<< HEAD
  * Load all data from API based on role
-=======
- * Load all data from API
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
  */
 async function loadAllData() {
     try {
@@ -942,35 +704,20 @@ async function loadAllData() {
             STATE.projects = result.projects || [];
             STATE.members = result.members || [];
         } else {
-<<<<<<< HEAD
             console.error('Failed to load data:', result.error);
             STATE.projects = [];
             STATE.members = [];
             showToast(result.error || 'Failed to load data', 'error');
-=======
-            // Use demo data if API fails
-            console.warn('API failed, using demo data:', result.error);
-            STATE.projects = getDemoProjects();
-            STATE.members = getDemoMembers();
-            showToast('Using demo data. API connection failed.', 'warning');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         }
         
         STATE.filteredProjects = [...STATE.projects];
         
     } catch (error) {
         console.error('Failed to load data:', error);
-<<<<<<< HEAD
         STATE.projects = [];
         STATE.members = [];
         STATE.filteredProjects = [];
         showToast('Failed to load data. Please refresh.', 'error');
-=======
-        STATE.projects = getDemoProjects();
-        STATE.members = getDemoMembers();
-        STATE.filteredProjects = [...STATE.projects];
-        showToast('Failed to load data. Using demo mode.', 'error');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
 }
 
@@ -995,11 +742,7 @@ function showLoading(show) {
 
 /**
  * Navigate to a page
-<<<<<<< HEAD
  * @param {string} page - Page name
-=======
- * @param {string} page - Page name ('dashboard', 'members', 'projectDetail')
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
  * @param {Object} params - Page parameters
  */
 function navigateTo(page, params = {}) {
@@ -1025,7 +768,6 @@ function navigateTo(page, params = {}) {
         section.classList.add('hidden');
     });
     
-<<<<<<< HEAD
     // Update nav link states (skip for clients)
     if (STATE.role !== 'client' && DOM.navLinks) {
         document.querySelectorAll('.nav-link').forEach(link => {
@@ -1036,16 +778,6 @@ function navigateTo(page, params = {}) {
             link.classList.toggle('text-gray-400', !isActive);
         });
     }
-=======
-    // Update nav link states
-    DOM.navLinks.forEach(link => {
-        const linkPage = link.dataset.nav;
-        const isActive = linkPage === page || (page === 'projectDetail' && linkPage === 'dashboard');
-        link.classList.toggle('text-white', isActive);
-        link.classList.toggle('bg-dark-700', isActive);
-        link.classList.toggle('text-gray-400', !isActive);
-    });
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     // Show selected page and render content
     switch (page) {
@@ -1055,14 +787,11 @@ function navigateTo(page, params = {}) {
             break;
             
         case 'members':
-<<<<<<< HEAD
             if (STATE.role === 'client') {
                 // Clients can't access members page
                 navigateTo('projectDetail', { id: STATE.user.linked_project_id });
                 return;
             }
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             DOM.pageMembers.classList.remove('hidden');
             renderMembers();
             break;
@@ -1090,7 +819,6 @@ function navigateTo(page, params = {}) {
  * Render dashboard page
  */
 function renderDashboard() {
-<<<<<<< HEAD
     // Update dashboard title based on role
     if (STATE.role === 'member') {
         DOM.dashboardTitle.textContent = 'My Projects';
@@ -1102,8 +830,6 @@ function renderDashboard() {
         DOM.emptyProjectsText.textContent = 'Get started by creating your first project';
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     updateStats();
     applyFilters();
     startDashboardTimers();
@@ -1113,7 +839,6 @@ function renderDashboard() {
  * Update dashboard statistics
  */
 function updateStats() {
-<<<<<<< HEAD
     const stats = Util.calculateProjectStats(STATE.projects);
     
     DOM.statTotal.textContent = stats.total;
@@ -1121,34 +846,15 @@ function updateStats() {
     DOM.statOnHold.textContent = stats.onHold;
     DOM.statOverdue.textContent = stats.overdue;
     DOM.statUrgent.textContent = stats.urgent;
-=======
-    const total = STATE.projects.length;
-    const active = STATE.projects.filter(p => p.status === 'Active').length;
-    const onHold = STATE.projects.filter(p => p.status === 'On Hold').length;
-    const overdue = STATE.projects.filter(p => Util.isOverdue(p.deadline, p.status)).length;
-    const urgent = STATE.projects.filter(p => p.urgency === 'Urgent').length;
-    
-    DOM.statTotal.textContent = total;
-    DOM.statActive.textContent = active;
-    DOM.statOnHold.textContent = onHold;
-    DOM.statOverdue.textContent = overdue;
-    DOM.statUrgent.textContent = urgent;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
  * Apply search and filter to projects
  */
 function applyFilters() {
-<<<<<<< HEAD
     const searchTerm = DOM.searchInput?.value.toLowerCase().trim() || '';
     const statusFilter = DOM.statusFilter?.value || 'all';
     const urgencyFilter = DOM.urgencyFilter?.value || 'all';
-=======
-    const searchTerm = DOM.searchInput.value.toLowerCase().trim();
-    const statusFilter = DOM.statusFilter.value;
-    const urgencyFilter = DOM.urgencyFilter.value;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     STATE.filteredProjects = STATE.projects.filter(project => {
         const matchesSearch = !searchTerm || 
@@ -1160,12 +866,9 @@ function applyFilters() {
         return matchesSearch && matchesStatus && matchesUrgency;
     });
     
-<<<<<<< HEAD
     // Sort by priority
     STATE.filteredProjects = Util.sortProjectsByPriority(STATE.filteredProjects);
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     renderProjectsGrid();
 }
 
@@ -1197,11 +900,7 @@ function renderProjectsGrid() {
         const timerState = Util.getTimerState(project);
         const teamIds = Util.splitIds(project.team_ids);
         const teamMembers = Util.getMembersByIds(teamIds, STATE.members);
-<<<<<<< HEAD
         const timeRemaining = Util.getEffectiveTimeRemaining(project);
-=======
-        const timeRemaining = Util.calculateTimeRemaining(project.deadline);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const countdown = Util.formatCountdown(timeRemaining);
         
         // Card classes based on state
@@ -1212,7 +911,6 @@ function renderProjectsGrid() {
         
         // Timer display classes
         let timerClass = 'timer-active';
-<<<<<<< HEAD
         let timerIcon = '';
         if (timerState === 'overdue') {
             timerClass = 'timer-overdue';
@@ -1236,15 +934,6 @@ function renderProjectsGrid() {
         return `
             <div 
                 class="project-card relative bg-dark-700 rounded-2xl p-5 border border-dark-600 ${cardStateClass}"
-=======
-        if (timerState === 'overdue') timerClass = 'timer-overdue';
-        else if (timerState === 'paused') timerClass = 'timer-paused';
-        else if (timerState === 'completed') timerClass = 'timer-completed';
-        
-        return `
-            <div 
-                class="project-card relative bg-dark-700 rounded-2xl p-5 border overflow-hidden border-dark-600 ${cardStateClass}"
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
                 style="animation: fadeIn 0.4s ease-out ${index * 50}ms both"
                 data-project-id="${project.id}"
             >
@@ -1266,16 +955,9 @@ function renderProjectsGrid() {
                 
                 <!-- Timer Display -->
                 <div class="card-timer ${timerClass} mb-4" data-timer-id="${project.id}">
-<<<<<<< HEAD
                     ${timerIcon}
                     <span class="timer-display" data-timer-display="${project.id}">
                         ${timerDisplay}
-=======
-                    ${timerState === 'paused' ? '<ion-icon name="pause-outline" class="text-sm"></ion-icon>' : ''}
-                    ${timerState === 'completed' ? '<ion-icon name="checkmark-circle-outline" class="text-sm"></ion-icon>' : ''}
-                    <span class="timer-display" data-timer-display="${project.id}">
-                        ${countdown.isNegative ? '-' : ''}${countdown.days}:${countdown.hours}:${countdown.minutes}:${countdown.seconds}
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
                     </span>
                 </div>
                 
@@ -1352,7 +1034,6 @@ function updateDashboardTimers() {
             return;
         }
         
-<<<<<<< HEAD
         const timeRemaining = Util.getEffectiveTimeRemaining(project);
         const countdown = Util.formatCountdown(timeRemaining);
         
@@ -1362,12 +1043,6 @@ function updateDashboardTimers() {
         }
         
         timerDisplay.textContent = display;
-=======
-        const timeRemaining = Util.calculateTimeRemaining(project.deadline);
-        const countdown = Util.formatCountdown(timeRemaining);
-        
-        timerDisplay.textContent = `${countdown.isNegative ? '-' : ''}${countdown.days}:${countdown.hours}:${countdown.minutes}:${countdown.seconds}`;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     });
 }
 
@@ -1397,24 +1072,12 @@ function renderMembers() {
  * Update member statistics
  */
 function updateMemberStats() {
-<<<<<<< HEAD
     const stats = Util.calculateMemberStats(STATE.members);
     
     DOM.memberStatTotal.textContent = stats.total;
     DOM.memberStatAvailable.textContent = stats.available;
     DOM.memberStatBusy.textContent = stats.busy;
     DOM.memberStatOnLeave.textContent = stats.onLeave;
-=======
-    const total = STATE.members.length;
-    const available = STATE.members.filter(m => m.status === 'Available').length;
-    const busy = STATE.members.filter(m => m.status === 'Busy').length;
-    const onLeave = STATE.members.filter(m => m.status === 'On Leave').length;
-    
-    DOM.memberStatTotal.textContent = total;
-    DOM.memberStatAvailable.textContent = available;
-    DOM.memberStatBusy.textContent = busy;
-    DOM.memberStatOnLeave.textContent = onLeave;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
@@ -1471,11 +1134,7 @@ function renderMembersGrid() {
         `;
     }).join('');
     
-<<<<<<< HEAD
     // Add click handlers
-=======
-    // Add click handlers - opens popup, not edit
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     document.querySelectorAll('.member-card').forEach(card => {
         card.addEventListener('click', () => {
             const memberId = card.dataset.memberId;
@@ -1511,21 +1170,15 @@ function openMemberDetailPopup(memberId) {
     // Display mode
     DOM.memberPopupName.textContent = member.name;
     DOM.memberPopupRole.textContent = member.role || 'Team Member';
-<<<<<<< HEAD
     DOM.memberPopupEmail.textContent = member.email || '';
     DOM.memberPopupEmail.parentElement.style.display = member.email ? '' : 'none';
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberPopupStatusBadge.textContent = member.status || 'Available';
     DOM.memberPopupStatusBadge.className = Util.getMemberStatusClasses(member.status);
     
     // Edit mode fields
     DOM.memberPopupNameInput.value = member.name;
     DOM.memberPopupRoleInput.value = member.role || '';
-<<<<<<< HEAD
     DOM.memberPopupEmailInput.value = member.email || '';
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberPopupStatusSelect.value = member.status || 'Available';
     DOM.memberPopupAvatarInput.value = member.avatar_url || '';
     
@@ -1539,12 +1192,9 @@ function openMemberDetailPopup(memberId) {
     // Reset to display mode
     exitMemberPopupEditMode();
     
-<<<<<<< HEAD
     // Re-apply role visibility for popup buttons
     applyRoleBasedVisibility();
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // Show popup
     DOM.memberDetailPopup.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -1593,11 +1243,7 @@ function renderMemberPopupProjects(memberId) {
         </div>
     `).join('');
     
-<<<<<<< HEAD
     // Add click handlers
-=======
-    // Add click handlers to navigate to project
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     document.querySelectorAll('.member-project-item').forEach(item => {
         item.addEventListener('click', () => {
             const projectId = item.dataset.projectId;
@@ -1611,14 +1257,11 @@ function renderMemberPopupProjects(memberId) {
  * Enter edit mode in member popup
  */
 function enterMemberPopupEditMode() {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can edit members', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberPopupDisplayMode.classList.add('hidden');
     DOM.memberPopupEditMode.classList.remove('hidden');
     DOM.memberPopupEditActions.classList.remove('hidden');
@@ -1637,10 +1280,7 @@ function exitMemberPopupEditMode() {
     if (STATE.originalMemberData) {
         DOM.memberPopupNameInput.value = STATE.originalMemberData.name;
         DOM.memberPopupRoleInput.value = STATE.originalMemberData.role || '';
-<<<<<<< HEAD
         DOM.memberPopupEmailInput.value = STATE.originalMemberData.email || '';
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         DOM.memberPopupStatusSelect.value = STATE.originalMemberData.status || 'Available';
         DOM.memberPopupAvatarInput.value = STATE.originalMemberData.avatar_url || '';
     }
@@ -1650,14 +1290,11 @@ function exitMemberPopupEditMode() {
  * Save member from popup
  */
 async function saveMemberFromPopup() {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can edit members', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const memberId = STATE.currentMemberId;
     if (!memberId) return;
     
@@ -1670,10 +1307,7 @@ async function saveMemberFromPopup() {
     const memberData = {
         member_id: memberId,
         name: name,
-<<<<<<< HEAD
         email: DOM.memberPopupEmailInput.value.trim(),
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         role: DOM.memberPopupRoleInput.value.trim(),
         status: DOM.memberPopupStatusSelect.value,
         avatar_url: DOM.memberPopupAvatarInput.value.trim()
@@ -1694,10 +1328,7 @@ async function saveMemberFromPopup() {
         // Update popup display
         DOM.memberPopupName.textContent = memberData.name;
         DOM.memberPopupRole.textContent = memberData.role || 'Team Member';
-<<<<<<< HEAD
         DOM.memberPopupEmail.textContent = memberData.email || '';
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         DOM.memberPopupStatusBadge.textContent = memberData.status;
         DOM.memberPopupStatusBadge.className = Util.getMemberStatusClasses(memberData.status);
         DOM.memberPopupAvatar.src = memberData.avatar_url || Util.getDefaultAvatar(memberData.name);
@@ -1707,11 +1338,7 @@ async function saveMemberFromPopup() {
         exitMemberPopupEditMode();
         showToast('Member updated successfully!', 'success');
         
-<<<<<<< HEAD
         // Re-render members grid
-=======
-        // Re-render members grid if on members page
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         if (STATE.currentPage === 'members') {
             renderMembers();
         }
@@ -1736,24 +1363,16 @@ function renderProjectDetail(projectId) {
     
     if (!project) {
         showToast('Project not found', 'error');
-<<<<<<< HEAD
         if (STATE.role !== 'client') {
             navigateTo('dashboard');
         }
-=======
-        navigateTo('dashboard');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         return;
     }
     
     STATE.currentProjectId = projectId;
     STATE.originalProjectData = Util.deepClone(project);
     
-<<<<<<< HEAD
     // Initialize detail Quill editor
-=======
-    // Initialize detail Quill editor if not done
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     initDetailQuillEditor();
     
     // Set to read mode
@@ -1764,7 +1383,6 @@ function renderProjectDetail(projectId) {
     
     // Start timer
     startProjectDetailTimer(project);
-<<<<<<< HEAD
     
     // Update UI based on role
     updateProjectDetailForRole(project);
@@ -1794,8 +1412,6 @@ function updateProjectDetailForRole(project) {
     
     // Re-apply role-based visibility
     applyRoleBasedVisibility();
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
@@ -1843,12 +1459,9 @@ function populateProjectDetail(project) {
     DOM.timelineStartLabel.textContent = `Started: ${Util.formatDate(project.start_date)}`;
     DOM.timelineEndLabel.textContent = `Deadline: ${Util.formatDate(project.deadline)}`;
     
-<<<<<<< HEAD
     // Pause info
     updatePauseInfoDisplay(project);
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // Team & Files
     renderProjectTeamMembers(project);
     renderProjectFiles(project);
@@ -1856,7 +1469,6 @@ function populateProjectDetail(project) {
 }
 
 /**
-<<<<<<< HEAD
  * Update pause info display
  * @param {Object} project
  */
@@ -1872,8 +1484,6 @@ function updatePauseInfoDisplay(project) {
 }
 
 /**
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
  * Start project detail timer
  * @param {Object} project
  */
@@ -1885,10 +1495,6 @@ function startProjectDetailTimer(project) {
     
     // Set interval
     STATE.timerIntervals[project.id] = setInterval(() => {
-<<<<<<< HEAD
-=======
-        // Get fresh project data
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const currentProject = STATE.projects.find(p => p.id === project.id);
         if (currentProject) {
             updateProjectDetailTimer(currentProject);
@@ -1904,7 +1510,6 @@ function updateProjectDetailTimer(project) {
     const timerState = Util.getTimerState(project);
     const timerContainer = DOM.timerCountdown.parentElement;
     
-<<<<<<< HEAD
     // Reset all badges
     DOM.pausedBadge.classList.add('hidden');
     DOM.overdueBadge.classList.add('hidden');
@@ -1916,21 +1521,11 @@ function updateProjectDetailTimer(project) {
     DOM.timerLabel.classList.remove('text-red-400');
     DOM.timerIconWrapper.classList.remove('bg-red-500/20', 'bg-yellow-500/20', 'bg-green-500/20', 'bg-gray-500/20');
     DOM.timerIconWrapper.classList.add('bg-primary/20');
-=======
-    // Reset classes
-    timerContainer.className = timerContainer.className.replace(/timer-\w+/g, '');
-    DOM.timerLabel.classList.remove('overdue-label');
-    
-    // Hide state badges
-    DOM.pausedBadge.classList.add('hidden');
-    DOM.completedBadge.classList.add('hidden');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     let timeValue;
     
     switch (timerState) {
         case 'paused':
-<<<<<<< HEAD
             DOM.pausedBadge.classList.remove('hidden');
             DOM.timerLabel.textContent = 'Time Remaining (Paused)';
             DOM.timerCountdown.classList.add('text-yellow-400');
@@ -1970,73 +1565,18 @@ function updateProjectDetailTimer(project) {
         default: // active
             DOM.timerLabel.textContent = 'Time Remaining';
             timeValue = Util.getEffectiveTimeRemaining(project);
-=======
-            timerContainer.classList.add('timer-paused');
-            DOM.pausedBadge.classList.remove('hidden');
-            DOM.timerLabel.textContent = 'Time Remaining (Paused)';
-            
-            // Show frozen time at moment of pause
-            if (project.status_changed_at) {
-                const pausedAt = new Date(project.status_changed_at);
-                const deadline = new Date(project.deadline);
-                deadline.setHours(23, 59, 59, 999);
-                timeValue = deadline.getTime() - pausedAt.getTime();
-            } else {
-                timeValue = Util.calculateTimeRemaining(project.deadline);
-            }
-            break;
-            
-        case 'completed':
-        case 'cancelled':
-            timerContainer.classList.add('timer-completed');
-            DOM.completedBadge.classList.remove('hidden');
-            DOM.completedBadge.innerHTML = `
-                <ion-icon name="${timerState === 'completed' ? 'checkmark-circle-outline' : 'close-circle-outline'}" class="align-middle mr-1"></ion-icon>
-                ${timerState === 'completed' ? 'Completed' : 'Cancelled'}
-            `;
-            DOM.timerLabel.textContent = 'Total Time Taken';
-            
-            // Calculate elapsed time from start to status change
-            const endDate = project.status_changed_at || new Date().toISOString();
-            timeValue = Util.calculateElapsedTime(project.start_date, endDate);
-            break;
-            
-        case 'overdue':
-            timerContainer.classList.add('timer-overdue');
-            DOM.timerLabel.textContent = 'Overdue By';
-            DOM.timerLabel.classList.add('overdue-label');
-            timeValue = Util.calculateTimeRemaining(project.deadline);
-            break;
-            
-        default: // active
-            timerContainer.classList.add('timer-active');
-            DOM.timerLabel.textContent = 'Time Remaining';
-            timeValue = Util.calculateTimeRemaining(project.deadline);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
     
     // Update countdown display
     const countdown = Util.formatCountdown(timeValue);
     
-<<<<<<< HEAD
     DOM.timerDays.textContent = countdown.isNegative && timerState === 'overdue' 
         ? countdown.days 
         : countdown.days;
-=======
-    DOM.timerDays.textContent = countdown.days;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.timerHours.textContent = countdown.hours;
     DOM.timerMinutes.textContent = countdown.minutes;
     DOM.timerSeconds.textContent = countdown.seconds;
     
-<<<<<<< HEAD
-=======
-    // Add negative indicator
-    if (countdown.isNegative && timerState === 'overdue') {
-        DOM.timerDays.textContent = '-' + countdown.days;
-    }
-    
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     // Update timeline progress
     updateTimelineProgress(project);
 }
@@ -2052,19 +1592,11 @@ function updateTimelineProgress(project) {
     DOM.timelineProgress.style.width = `${clampedProgress}%`;
     
     if (progress > 100) {
-<<<<<<< HEAD
         DOM.timelineProgress.classList.add('!bg-gradient-to-r', '!from-red-500', '!to-red-600');
         DOM.timelinePercentage.textContent = `${Math.round(progress)}% of time elapsed (overdue)`;
         DOM.timelinePercentage.classList.add('text-red-400');
     } else {
         DOM.timelineProgress.classList.remove('!bg-gradient-to-r', '!from-red-500', '!to-red-600');
-=======
-        DOM.timelineProgress.classList.add('overdue');
-        DOM.timelinePercentage.textContent = `${Math.round(progress)}% of time elapsed (overdue)`;
-        DOM.timelinePercentage.classList.add('text-red-400');
-    } else {
-        DOM.timelineProgress.classList.remove('overdue');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         DOM.timelinePercentage.textContent = `${Math.round(progress)}% of time elapsed`;
         DOM.timelinePercentage.classList.remove('text-red-400');
     }
@@ -2105,20 +1637,13 @@ function setProjectDetailReadMode() {
     DOM.editProjectBtn.classList.remove('hidden');
     DOM.cancelEditBtn.classList.add('hidden');
     DOM.saveProjectBtn.classList.add('hidden');
-<<<<<<< HEAD
     DOM.readOnlyBadge.classList.remove('hidden');
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     // Show display fields, hide edit fields
     DOM.projectNameDisplay.classList.remove('hidden');
     DOM.projectNameInput.classList.add('hidden');
     
-<<<<<<< HEAD
     DOM.projectStatusDisplay.classList.remove('hidden');
-=======
-    DOM.projectStatusDisplay.parentElement.querySelector('p').classList.remove('hidden');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.projectStatusEditWrapper.classList.add('hidden');
     
     DOM.projectMoodDisplay.classList.remove('hidden');
@@ -2145,19 +1670,15 @@ function setProjectDetailReadMode() {
     document.querySelectorAll('.remove-team-member-btn, .remove-file-btn').forEach(btn => {
         btn.classList.add('hidden');
     });
-<<<<<<< HEAD
     
     // Re-apply role visibility
     applyRoleBasedVisibility();
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
  * Set project detail to edit mode
  */
 function setProjectDetailEditMode() {
-<<<<<<< HEAD
     const project = STATE.projects.find(p => p.id === STATE.currentProjectId);
     if (!project) return;
     
@@ -2167,15 +1688,12 @@ function setProjectDetailEditMode() {
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     STATE.isEditMode = true;
     
     // Toggle buttons
     DOM.editProjectBtn.classList.add('hidden');
     DOM.cancelEditBtn.classList.remove('hidden');
     DOM.saveProjectBtn.classList.remove('hidden');
-<<<<<<< HEAD
     DOM.readOnlyBadge.classList.add('hidden');
     
     // Determine what fields this user can edit
@@ -2223,53 +1741,6 @@ function setProjectDetailEditMode() {
     // Focus appropriate field
     if (canEditAll) {
         DOM.projectNameInput.focus();
-=======
-    
-    // Hide display fields, show edit fields
-    DOM.projectNameDisplay.classList.add('hidden');
-    DOM.projectNameInput.classList.remove('hidden');
-    
-    DOM.projectStatusDisplay.classList.add('hidden');
-    DOM.projectStatusEditWrapper.classList.remove('hidden');
-    
-    DOM.projectMoodDisplay.classList.add('hidden');
-    DOM.projectMoodEditWrapper.classList.remove('hidden');
-    
-    DOM.projectStartDateDisplay.classList.add('hidden');
-    DOM.projectStartDateInput.classList.remove('hidden');
-    
-    DOM.projectDeadlineDisplay.classList.add('hidden');
-    DOM.projectDeadlineInput.classList.remove('hidden');
-    
-    DOM.projectUrgencyDisplay.classList.add('hidden');
-    DOM.projectUrgencyEditWrapper.classList.remove('hidden');
-    
-    // Description
-    DOM.descriptionDisplay.classList.add('hidden');
-    DOM.descriptionEditorWrapper.classList.remove('hidden');
-    
-    // Show add buttons for team/files
-    DOM.addTeamMemberBtn.classList.remove('hidden');
-    DOM.addFileBtn.classList.remove('hidden');
-    
-    // Show remove buttons
-    document.querySelectorAll('.remove-team-member-btn, .remove-file-btn').forEach(btn => {
-        btn.classList.remove('hidden');
-    });
-    
-    // Focus name input
-    DOM.projectNameInput.focus();
-}
-
-/**
- * Toggle edit mode
- */
-function toggleEditMode() {
-    if (STATE.isEditMode) {
-        cancelEdit();
-    } else {
-        setProjectDetailEditMode();
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
 }
 
@@ -2295,14 +1766,11 @@ function cancelEdit() {
  */
 function revertChanges() {
     if (STATE.originalProjectData) {
-<<<<<<< HEAD
         // Revert local project data
         const index = STATE.projects.findIndex(p => p.id === STATE.currentProjectId);
         if (index > -1) {
             STATE.projects[index] = Util.deepClone(STATE.originalProjectData);
         }
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         populateProjectDetail(STATE.originalProjectData);
     }
 }
@@ -2316,7 +1784,6 @@ function checkForChanges() {
     
     const original = STATE.originalProjectData;
     
-<<<<<<< HEAD
     // Check each editable field based on role
     if (API.canEditAllFields()) {
         if (DOM.projectNameInput.value !== original.name) return true;
@@ -2334,21 +1801,6 @@ function checkForChanges() {
     
     if (API.canChangeStatus(STATE.originalProjectData)) {
         if (DOM.projectStatusSelect.value !== original.status) return true;
-=======
-    // Check each field
-    if (DOM.projectNameInput.value !== original.name) return true;
-    if (DOM.projectStatusSelect.value !== original.status) return true;
-    if (DOM.projectMoodSelect.value !== (original.client_mood || 'Curious')) return true;
-    if (DOM.projectStartDateInput.value !== (original.start_date || '')) return true;
-    if (DOM.projectDeadlineInput.value !== (original.deadline || '')) return true;
-    if (DOM.projectUrgencySelect.value !== (original.urgency || 'Medium')) return true;
-    
-    // Check description
-    if (STATE.quillDetailEditor) {
-        const currentDesc = STATE.quillDetailEditor.root.innerHTML;
-        const originalDesc = original.description || '';
-        if (currentDesc !== originalDesc) return true;
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
     
     return false;
@@ -2361,7 +1813,6 @@ async function saveProjectChanges() {
     const projectId = STATE.currentProjectId;
     if (!projectId) return;
     
-<<<<<<< HEAD
     const project = STATE.projects.find(p => p.id === projectId);
     if (!project) return;
     
@@ -2415,60 +1866,6 @@ async function saveProjectChanges() {
                     updates.deadline = pauseExtension.extendedDeadline;
                     showToast(`Deadline extended by ${Util.formatPausedDuration(pauseExtension.currentPauseDuration)}`, 'info');
                 }
-=======
-    // Validate name
-    const name = DOM.projectNameInput.value.trim();
-    if (!name) {
-        showToast('Project name is required', 'error');
-        DOM.projectNameInput.focus();
-        return;
-    }
-    
-    // Validate dates
-    const startDate = DOM.projectStartDateInput.value;
-    const deadline = DOM.projectDeadlineInput.value;
-    
-    if (startDate && deadline && !Util.validateDateRange(startDate, deadline)) {
-        showToast('Start date cannot be after deadline', 'error');
-        return;
-    }
-    
-    // Get current project with all local changes (including team_ids and files)
-    const currentProject = STATE.projects.find(p => p.id === projectId);
-    if (!currentProject) {
-        showToast('Project not found', 'error');
-        return;
-    }
-    
-    const originalStatus = STATE.originalProjectData?.status;
-    const newStatus = DOM.projectStatusSelect.value;
-    
-    // Build update object - INCLUDE team_ids, file_links, file_names
-    const updates = {
-        name: name,
-        description: STATE.quillDetailEditor ? STATE.quillDetailEditor.root.innerHTML : '',
-        status: newStatus,
-        client_mood: DOM.projectMoodSelect.value,
-        start_date: startDate,
-        deadline: deadline,
-        urgency: DOM.projectUrgencySelect.value,
-        // Include team members and files from local state
-        team_ids: currentProject.team_ids || '',
-        file_links: currentProject.file_links || '',
-        file_names: currentProject.file_names || ''
-    };
-    
-    // Handle status change timestamp
-    if (newStatus !== originalStatus) {
-        updates.status_changed_at = new Date().toISOString();
-        
-        // If resuming from "On Hold", extend deadline
-        if (originalStatus === 'On Hold' && newStatus === 'Active' && STATE.originalProjectData?.status_changed_at) {
-            const pauseDuration = Util.calculateCurrentPauseDuration(STATE.originalProjectData.status_changed_at);
-            if (pauseDuration > 0 && deadline) {
-                updates.deadline = Util.calculateExtendedDeadline(deadline, pauseDuration);
-                showToast(`Deadline extended by ${Util.formatPausedDuration(pauseDuration)}`, 'info');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             }
         }
     }
@@ -2481,7 +1878,6 @@ async function saveProjectChanges() {
     const result = await API.updateProject(projectId, updates);
     
     if (result.success) {
-<<<<<<< HEAD
         // Update local state
         const index = STATE.projects.findIndex(p => p.id === projectId);
         if (index > -1) {
@@ -2492,15 +1888,6 @@ async function saveProjectChanges() {
         }
         
         // Update original data
-=======
-        // Update local state with all the updates
-        const index = STATE.projects.findIndex(p => p.id === projectId);
-        if (index > -1) {
-            STATE.projects[index] = { ...STATE.projects[index], ...updates };
-        }
-        
-        // Update original data to the new saved state
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         STATE.originalProjectData = Util.deepClone(STATE.projects[index]);
         
         // Update display
@@ -2521,11 +1908,7 @@ async function saveProjectChanges() {
 }
 
 // ============================================================
-<<<<<<< HEAD
 // =================== 👥 TEAM MEMBERS (Project Detail) =======
-=======
-// =================== 👥 TEAM MEMBERS ========================
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 // ============================================================
 
 /**
@@ -2545,11 +1928,8 @@ function renderProjectTeamMembers(project) {
     DOM.emptyTeamState.classList.add('hidden');
     DOM.teamMembersList.classList.remove('hidden');
     
-<<<<<<< HEAD
     const canRemove = STATE.isEditMode && API.isAdmin();
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.teamMembersList.innerHTML = teamMembers.map(member => `
         <div class="flex items-center justify-between p-3 bg-dark-700 rounded-xl border border-dark-600">
             <div class="flex items-center gap-3">
@@ -2565,11 +1945,7 @@ function renderProjectTeamMembers(project) {
                 </div>
             </div>
             <button 
-<<<<<<< HEAD
                 class="remove-team-member-btn p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ${canRemove ? '' : 'hidden'}"
-=======
-                class="remove-team-member-btn p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ${STATE.isEditMode ? '' : 'hidden'}"
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
                 data-member-id="${member.member_id}"
                 title="Remove from project"
             >
@@ -2622,14 +1998,11 @@ function hideTeamMemberSelector() {
  * Add team member to current project
  */
 async function addTeamMember() {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can add team members', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const memberId = DOM.teamMemberSelect.value;
     if (!memberId) {
         showToast('Please select a member', 'error');
@@ -2644,10 +2017,6 @@ async function addTeamMember() {
         teamIds.push(memberId);
         project.team_ids = Util.joinIds(teamIds);
         
-<<<<<<< HEAD
-=======
-        // Update display
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         renderProjectTeamMembers(project);
         populateTeamMemberSelector(project);
         
@@ -2662,14 +2031,11 @@ async function addTeamMember() {
  * @param {string} memberId
  */
 function removeTeamMember(memberId) {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can remove team members', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const project = STATE.projects.find(p => p.id === STATE.currentProjectId);
     if (!project) return;
     
@@ -2680,10 +2046,6 @@ function removeTeamMember(memberId) {
         teamIds.splice(index, 1);
         project.team_ids = Util.joinIds(teamIds);
         
-<<<<<<< HEAD
-=======
-        // Update display
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         renderProjectTeamMembers(project);
         populateTeamMemberSelector(project);
         
@@ -2692,11 +2054,7 @@ function removeTeamMember(memberId) {
 }
 
 // ============================================================
-<<<<<<< HEAD
 // =================== 📁 FILES (Project Detail) ==============
-=======
-// =================== 📁 FILES ===============================
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 // ============================================================
 
 /**
@@ -2715,11 +2073,8 @@ function renderProjectFiles(project) {
     DOM.emptyFilesState.classList.add('hidden');
     DOM.filesList.classList.remove('hidden');
     
-<<<<<<< HEAD
     const canRemove = STATE.isEditMode && API.isAdmin();
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.filesList.innerHTML = files.map((file, index) => `
         <div class="flex items-center justify-between p-3 bg-dark-700 rounded-xl border border-dark-600">
             <a 
@@ -2737,11 +2092,7 @@ function renderProjectFiles(project) {
                 </div>
             </a>
             <button 
-<<<<<<< HEAD
                 class="remove-file-btn p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ml-2 ${canRemove ? '' : 'hidden'}"
-=======
-                class="remove-file-btn p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors ml-2 ${STATE.isEditMode ? '' : 'hidden'}"
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
                 data-file-index="${index}"
                 title="Remove file"
             >
@@ -2781,16 +2132,12 @@ function hideFileInput() {
 /**
  * Add file to current project
  */
-<<<<<<< HEAD
 async function addFile() {
     if (!API.canAddFiles(STATE.originalProjectData)) {
         showToast('You do not have permission to add files', 'error');
         return;
     }
     
-=======
-function addFile() {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const fileName = DOM.fileNameInput.value.trim();
     const fileLink = DOM.fileLinkInput.value.trim();
     
@@ -2802,10 +2149,7 @@ function addFile() {
     const project = STATE.projects.find(p => p.id === STATE.currentProjectId);
     if (!project) return;
     
-<<<<<<< HEAD
     // Add file locally
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const files = Util.mapFilesToArray(project.file_links, project.file_names);
     files.push({ name: fileName, link: Util.sanitizeUrl(fileLink) });
     
@@ -2825,14 +2169,11 @@ function addFile() {
  * @param {number} index
  */
 function removeFile(index) {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can remove files', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const project = STATE.projects.find(p => p.id === STATE.currentProjectId);
     if (!project) return;
     
@@ -2845,10 +2186,6 @@ function removeFile(index) {
         project.file_links = links;
         project.file_names = names;
         
-<<<<<<< HEAD
-=======
-        // Update display
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         renderProjectFiles(project);
         
         STATE.hasUnsavedChanges = true;
@@ -2884,7 +2221,6 @@ function closeDescriptionModal() {
 // ============================================================
 
 /**
-<<<<<<< HEAD
  * Open project modal for create
  */
 function openProjectModal() {
@@ -2895,18 +2231,6 @@ function openProjectModal() {
     
     DOM.projectModalTitle.textContent = 'Create New Project';
     DOM.projectFormSubmitText.textContent = 'Create Project';
-=======
- * Open project modal for create/edit
- * @param {string|null} projectId - Project ID for edit, null for create
- */
-function openProjectModal(projectId = null) {
-    const isEdit = !!projectId;
-    const project = isEdit ? STATE.projects.find(p => p.id === projectId) : null;
-    
-    // Update modal title and button
-    DOM.projectModalTitle.textContent = isEdit ? 'Edit Project' : 'Create New Project';
-    DOM.projectFormSubmitText.textContent = isEdit ? 'Save Changes' : 'Create Project';
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     // Reset form
     DOM.projectForm.reset();
@@ -2916,7 +2240,6 @@ function openProjectModal(projectId = null) {
     STATE.modalTeamIds = [];
     STATE.modalFiles = [];
     
-<<<<<<< HEAD
     // Set defaults
     DOM.projectFormId.value = '';
     DOM.projectFormStartDate.value = Util.getToday();
@@ -2932,37 +2255,6 @@ function openProjectModal(projectId = null) {
     DOM.projectFormFileNames.value = '';
     
     // Render empty lists
-=======
-    // Set default values
-    DOM.projectFormId.value = isEdit ? project.id : '';
-    DOM.projectFormName.value = isEdit ? project.name : '';
-    DOM.projectFormStatus.value = isEdit ? project.status : 'Active';
-    DOM.projectFormMood.value = isEdit ? (project.client_mood || 'Curious') : 'Curious';
-    DOM.projectFormStartDate.value = isEdit ? project.start_date : Util.getToday();
-    DOM.projectFormDeadline.value = isEdit ? project.deadline : '';
-    DOM.projectFormUrgency.value = isEdit ? (project.urgency || 'Medium') : 'Medium';
-    
-    // Set Quill content
-    if (STATE.quillEditor) {
-        STATE.quillEditor.root.innerHTML = isEdit ? (project.description || '') : '';
-    }
-    
-    // Populate team members if editing
-    if (isEdit && project.team_ids) {
-        STATE.modalTeamIds = Util.splitIds(project.team_ids);
-    }
-    DOM.projectFormTeamIds.value = Util.joinIds(STATE.modalTeamIds);
-    
-    // Populate files if editing
-    if (isEdit) {
-        STATE.modalFiles = Util.mapFilesToArray(project.file_links, project.file_names);
-    }
-    const filesData = Util.mapArrayToFiles(STATE.modalFiles);
-    DOM.projectFormFileLinks.value = filesData.links;
-    DOM.projectFormFileNames.value = filesData.names;
-    
-    // Render team members and files in modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     renderModalTeamMembers();
     renderModalFiles();
     populateModalMemberSelector();
@@ -2987,35 +2279,12 @@ function closeProjectModal() {
     DOM.projectForm.reset();
     DOM.dateValidationError.classList.add('hidden');
     
-<<<<<<< HEAD
     STATE.modalTeamIds = [];
     STATE.modalFiles = [];
     
     if (STATE.quillEditor) {
         STATE.quillEditor.root.innerHTML = '';
     }
-=======
-    // Reset modal state
-    STATE.modalTeamIds = [];
-    STATE.modalFiles = [];
-    
-    // Reset hidden inputs
-    DOM.projectFormTeamIds.value = '';
-    DOM.projectFormFileLinks.value = '';
-    DOM.projectFormFileNames.value = '';
-    
-    if (STATE.quillEditor) {
-        STATE.quillEditor.root.innerHTML = '';
-    }
-    
-    // Reset lists
-    renderModalTeamMembers();
-    renderModalFiles();
-    
-    // Hide selectors
-    hideModalMemberSelector();
-    hideModalFileInput();
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 /**
@@ -3025,56 +2294,32 @@ function closeProjectModal() {
 async function submitProjectForm(e) {
     e.preventDefault();
     
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can create projects', 'error');
         return;
     }
     
-=======
-    const isEdit = !!DOM.projectFormId.value;
-    
-    // Get values
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const name = DOM.projectFormName.value.trim();
     const startDate = DOM.projectFormStartDate.value;
     const deadline = DOM.projectFormDeadline.value;
     
-<<<<<<< HEAD
-=======
-    // Validate name
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     if (!name) {
         showToast('Project name is required', 'error');
         DOM.projectFormName.focus();
         return;
     }
     
-<<<<<<< HEAD
-=======
-    // Validate dates
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     if (startDate && deadline && !Util.validateDateRange(startDate, deadline)) {
         DOM.dateValidationError.classList.remove('hidden');
         return;
     }
     DOM.dateValidationError.classList.add('hidden');
     
-<<<<<<< HEAD
     // Build project data
     const teamIds = Util.joinIds(STATE.modalTeamIds);
     const filesData = Util.mapArrayToFiles(STATE.modalFiles);
     
     const projectData = {
-=======
-    // Get team members and files from modal state
-    const teamIds = Util.joinIds(STATE.modalTeamIds);
-    const filesData = Util.mapArrayToFiles(STATE.modalFiles);
-    
-    // Build project data
-    const projectData = {
-        id: isEdit ? DOM.projectFormId.value : Util.generateId('p'),
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         name: name,
         description: STATE.quillEditor ? STATE.quillEditor.root.innerHTML : '',
         team_ids: teamIds,
@@ -3083,15 +2328,10 @@ async function submitProjectForm(e) {
         status: DOM.projectFormStatus.value,
         start_date: startDate || Util.getToday(),
         deadline: deadline || '',
-<<<<<<< HEAD
-=======
-        status_changed_at: '',
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         client_mood: DOM.projectFormMood.value,
         urgency: DOM.projectFormUrgency.value
     };
     
-<<<<<<< HEAD
     // Show loading
     setProjectFormLoading(true);
     
@@ -3109,48 +2349,13 @@ async function submitProjectForm(e) {
         STATE.filteredProjects = [...STATE.projects];
         
         showToast('Project created!', 'success');
-=======
-    // Preserve status_changed_at if editing
-    if (isEdit) {
-        const existing = STATE.projects.find(p => p.id === projectData.id);
-        if (existing) {
-            projectData.status_changed_at = existing.status_changed_at || '';
-        }
-    }
-    
-    // Show loading
-    setProjectFormLoading(true);
-    
-    // Save via API
-    const result = await API.saveProject(projectData);
-    
-    if (result.success) {
-        if (isEdit) {
-            // Update existing
-            const index = STATE.projects.findIndex(p => p.id === projectData.id);
-            if (index > -1) {
-                STATE.projects[index] = projectData;
-            }
-        } else {
-            // Add new
-            STATE.projects.unshift(projectData);
-        }
-        
-        STATE.filteredProjects = [...STATE.projects];
-        
-        showToast(isEdit ? 'Project updated!' : 'Project created!', 'success');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         closeProjectModal();
         
         if (STATE.currentPage === 'dashboard') {
             renderDashboard();
         }
     } else {
-<<<<<<< HEAD
         showToast(result.error || 'Failed to create project', 'error');
-=======
-        showToast(result.error || 'Failed to save project', 'error');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     }
     
     setProjectFormLoading(false);
@@ -3163,13 +2368,7 @@ async function submitProjectForm(e) {
 function setProjectFormLoading(loading) {
     DOM.projectFormSubmit.disabled = loading;
     DOM.projectFormSpinner.classList.toggle('hidden', !loading);
-<<<<<<< HEAD
     DOM.projectFormSubmitText.textContent = loading ? 'Creating...' : 'Create Project';
-=======
-    DOM.projectFormSubmitText.textContent = loading 
-        ? 'Saving...' 
-        : (DOM.projectFormId.value ? 'Save Changes' : 'Create Project');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 // ============================================================
@@ -3183,26 +2382,15 @@ function renderModalTeamMembers() {
     const teamMembers = Util.getMembersByIds(STATE.modalTeamIds, STATE.members);
     
     if (teamMembers.length === 0) {
-<<<<<<< HEAD
         DOM.projectFormMembersList.innerHTML = '';
-=======
-        DOM.projectFormMembersList.classList.add('hidden');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         DOM.projectFormNoMembers.classList.remove('hidden');
         return;
     }
     
     DOM.projectFormNoMembers.classList.add('hidden');
-<<<<<<< HEAD
     
     DOM.projectFormMembersList.innerHTML = teamMembers.map(member => `
         <div class="flex items-center justify-between p-2 bg-dark-800 rounded-lg border border-dark-600">
-=======
-    DOM.projectFormMembersList.classList.remove('hidden');
-    
-    DOM.projectFormMembersList.innerHTML = teamMembers.map(member => `
-        <div class="flex items-center justify-between p-2 bg-dark-700 rounded-lg border border-dark-600">
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             <div class="flex items-center gap-2">
                 <img 
                     src="${member.avatar_url || Util.getDefaultAvatar(member.name)}" 
@@ -3309,26 +2497,15 @@ function removeModalTeamMember(memberId) {
  */
 function renderModalFiles() {
     if (STATE.modalFiles.length === 0) {
-<<<<<<< HEAD
         DOM.projectFormFilesList.innerHTML = '';
-=======
-        DOM.projectFormFilesList.classList.add('hidden');
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         DOM.projectFormNoFiles.classList.remove('hidden');
         return;
     }
     
     DOM.projectFormNoFiles.classList.add('hidden');
-<<<<<<< HEAD
     
     DOM.projectFormFilesList.innerHTML = STATE.modalFiles.map((file, index) => `
         <div class="flex items-center justify-between p-2 bg-dark-800 rounded-lg border border-dark-600">
-=======
-    DOM.projectFormFilesList.classList.remove('hidden');
-    
-    DOM.projectFormFilesList.innerHTML = STATE.modalFiles.map((file, index) => `
-        <div class="flex items-center justify-between p-2 bg-dark-700 rounded-lg border border-dark-600">
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             <div class="flex items-center gap-2 flex-1 min-w-0">
                 <div class="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center flex-shrink-0">
                     <ion-icon name="${Util.getFileIcon(file.link, file.name)}" class="text-primary text-sm"></ion-icon>
@@ -3422,7 +2599,6 @@ function removeModalFile(index) {
  * Open member modal for create
  */
 function openMemberModal() {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can add members', 'error');
         return;
@@ -3434,16 +2610,6 @@ function openMemberModal() {
     DOM.memberForm.reset();
     DOM.memberFormId.value = '';
     
-=======
-    DOM.memberModalTitle.textContent = 'Add Team Member';
-    DOM.memberFormSubmitText.textContent = 'Add Member';
-    
-    // Reset form
-    DOM.memberForm.reset();
-    DOM.memberFormId.value = '';
-    
-    // Show modal
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.memberModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     
@@ -3466,14 +2632,11 @@ function closeMemberModal() {
 async function submitMemberForm(e) {
     e.preventDefault();
     
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can add members', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const name = DOM.memberFormName.value.trim();
     
     if (!name) {
@@ -3483,19 +2646,13 @@ async function submitMemberForm(e) {
     }
     
     const memberData = {
-<<<<<<< HEAD
         name: name,
         email: DOM.memberFormEmail.value.trim(),
-=======
-        member_id: Util.generateId('m'),
-        name: name,
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         role: DOM.memberFormRole.value.trim(),
         status: DOM.memberFormStatus.value,
         avatar_url: DOM.memberFormAvatar.value.trim()
     };
     
-<<<<<<< HEAD
     setMemberFormLoading(true);
     
     const result = await API.createMember(memberData);
@@ -3506,16 +2663,6 @@ async function submitMemberForm(e) {
             ...memberData
         };
         STATE.members.unshift(newMember);
-=======
-    // Show loading
-    setMemberFormLoading(true);
-    
-    // Save via API
-    const result = await API.saveMember(memberData);
-    
-    if (result.success) {
-        STATE.members.unshift(memberData);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         
         showToast('Member added!', 'success');
         closeMemberModal();
@@ -3537,11 +2684,7 @@ async function submitMemberForm(e) {
 function setMemberFormLoading(loading) {
     DOM.memberFormSubmit.disabled = loading;
     DOM.memberFormSpinner.classList.toggle('hidden', !loading);
-<<<<<<< HEAD
     DOM.memberFormSubmitText.textContent = loading ? 'Adding...' : 'Add Member';
-=======
-    DOM.memberFormSubmitText.textContent = loading ? 'Saving...' : 'Add Member';
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 }
 
 // ============================================================
@@ -3555,14 +2698,11 @@ function setMemberFormLoading(loading) {
  * @param {string} name - Item name for display
  */
 function openDeleteModal(type, id, name) {
-<<<<<<< HEAD
     if (!API.isAdmin()) {
         showToast('Only admins can delete items', 'error');
         return;
     }
     
-=======
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     STATE.deleteContext = { type, id, name };
     DOM.deleteModalText.textContent = `Are you sure you want to delete "${name || 'this item'}"? This action cannot be undone.`;
     DOM.deleteModal.classList.remove('hidden');
@@ -3608,10 +2748,6 @@ async function confirmDelete() {
         if (result.success) {
             STATE.members = STATE.members.filter(m => m.member_id !== id);
             
-<<<<<<< HEAD
-=======
-            // Close member popup if open
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
             if (STATE.currentMemberId === id) {
                 closeMemberDetailPopup();
             }
@@ -3666,11 +2802,7 @@ function confirmDiscard() {
 }
 
 /**
-<<<<<<< HEAD
  * Cancel discard
-=======
- * Cancel discard - keep editing
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
  */
 function cancelDiscard() {
     closeDiscardModal();
@@ -3693,10 +2825,6 @@ function showToast(message, type = 'success') {
     
     DOM.toastMessage.textContent = message;
     
-<<<<<<< HEAD
-=======
-    // Set icon and colors
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const iconMap = {
         success: 'checkmark-circle-outline',
         error: 'alert-circle-outline',
@@ -3706,17 +2834,9 @@ function showToast(message, type = 'success') {
     
     DOM.toastIcon.setAttribute('name', iconMap[type] || iconMap.success);
     
-<<<<<<< HEAD
     DOM.toast.classList.remove('toast-success', 'toast-error', 'toast-warning', 'toast-info');
     DOM.toast.classList.add(`toast-${type}`);
     
-=======
-    // Reset classes
-    DOM.toast.classList.remove('toast-success', 'toast-error', 'toast-warning', 'toast-info');
-    DOM.toast.classList.add(`toast-${type}`);
-    
-    // Show toast
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     DOM.toast.classList.add('show');
     
     toastTimeout = setTimeout(() => {
@@ -3724,144 +2844,9 @@ function showToast(message, type = 'success') {
     }, 4000);
 }
 
-<<<<<<< HEAD
 window.showToast = showToast;
 
 // ============================================================
-=======
-// Make showToast globally available
-window.showToast = showToast;
-
-// ============================================================
-// =================== 🎭 DEMO DATA ===========================
-// ============================================================
-
-/**
- * Get demo projects
- * @returns {Array}
- */
-function getDemoProjects() {
-    const today = new Date();
-    
-    const addDays = (date, days) => {
-        const result = new Date(date);
-        result.setDate(result.getDate() + days);
-        return Util.formatDateForInput(result);
-    };
-    
-    return [
-        {
-            id: 'demo_p1',
-            name: 'E-commerce Website Redesign',
-            description: '<p>Complete overhaul of the client\'s online store with <strong>modern UI/UX</strong>.</p><ul><li>Mobile-first design</li><li>Improved checkout flow</li><li>New product pages</li></ul>',
-            team_ids: 'demo_m1,demo_m2',
-            file_links: 'https://figma.com/example,https://docs.google.com/example',
-            file_names: 'Design Mockups,Project Brief',
-            status: 'Active',
-            start_date: addDays(today, -14),
-            deadline: addDays(today, 21),
-            status_changed_at: '',
-            client_mood: 'Happy',
-            urgency: 'High'
-        },
-        {
-            id: 'demo_p2',
-            name: 'Mobile App Development',
-            description: '<p>Native iOS and Android app for fitness tracking.</p>',
-            team_ids: 'demo_m1,demo_m3',
-            file_links: '',
-            file_names: '',
-            status: 'Active',
-            start_date: addDays(today, -30),
-            deadline: addDays(today, 60),
-            status_changed_at: '',
-            client_mood: 'Curious',
-            urgency: 'Medium'
-        },
-        {
-            id: 'demo_p3',
-            name: 'Brand Identity Package',
-            description: '<p>Logo, colors, and brand guidelines.</p>',
-            team_ids: 'demo_m2',
-            file_links: '',
-            file_names: '',
-            status: 'On Hold',
-            start_date: addDays(today, -45),
-            deadline: addDays(today, -5),
-            status_changed_at: addDays(today, -10) + 'T12:00:00.000Z',
-            client_mood: 'Concerned',
-            urgency: 'Low'
-        },
-        {
-            id: 'demo_p4',
-            name: 'Marketing Campaign Q1',
-            description: '<p>End of quarter marketing push.</p>',
-            team_ids: 'demo_m1,demo_m2,demo_m3',
-            file_links: '',
-            file_names: '',
-            status: 'Completed',
-            start_date: addDays(today, -90),
-            deadline: addDays(today, -30),
-            status_changed_at: addDays(today, -25) + 'T15:30:00.000Z',
-            client_mood: 'Happy',
-            urgency: 'Medium'
-        },
-        {
-            id: 'demo_p5',
-            name: 'Social Media Strategy',
-            description: '<p>Content calendar and engagement strategy.</p>',
-            team_ids: 'demo_m3',
-            file_links: '',
-            file_names: '',
-            status: 'Active',
-            start_date: addDays(today, -10),
-            deadline: addDays(today, -3),
-            status_changed_at: '',
-            client_mood: 'Upset',
-            urgency: 'Urgent'
-        }
-    ];
-}
-
-/**
- * Get demo members
- * @returns {Array}
- */
-function getDemoMembers() {
-    return [
-        {
-            member_id: 'demo_m1',
-            name: 'Alex Johnson',
-            role: 'Lead Developer',
-            avatar_url: 'https://i.pravatar.cc/150?u=alex',
-            status: 'Available'
-        },
-        {
-            member_id: 'demo_m2',
-            name: 'Sarah Chen',
-            role: 'UI/UX Designer',
-            avatar_url: 'https://i.pravatar.cc/150?u=sarah',
-            status: 'Busy'
-        },
-        {
-            member_id: 'demo_m3',
-            name: 'Mike Williams',
-            role: 'Project Manager',
-            avatar_url: 'https://i.pravatar.cc/150?u=mike',
-            status: 'Available'
-        },
-        {
-            member_id: 'demo_m4',
-            name: 'Emma Davis',
-            role: 'Backend Developer',
-            avatar_url: 'https://i.pravatar.cc/150?u=emma',
-            status: 'On Leave'
-        }
-    ];
-}
-
-// ============================================================
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 // =================== 🎧 EVENT LISTENERS =====================
 // ============================================================
 
@@ -3870,7 +2855,6 @@ function getDemoMembers() {
  */
 function initEventListeners() {
     // =================== AUTH ===================
-<<<<<<< HEAD
     DOM.authForm.addEventListener('submit', handleLogin);
     
     DOM.togglePasswordBtn?.addEventListener('click', togglePasswordVisibility);
@@ -3889,38 +2873,11 @@ function initEventListeners() {
             if (STATE.role !== 'client') {
                 navigateTo(link.dataset.nav);
             }
-=======
-    DOM.authForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const key = DOM.authKeyInput.value.trim();
-        if (!login(key)) {
-            DOM.authError.classList.remove('hidden');
-            DOM.authKeyInput.classList.add('border-red-500');
-            DOM.authKeyInput.classList.add('animate-shake');
-            setTimeout(() => {
-                DOM.authError.classList.add('hidden');
-                DOM.authKeyInput.classList.remove('border-red-500', 'animate-shake');
-            }, 3000);
-        }
-    });
-    
-    DOM.logoutBtn.addEventListener('click', logout);
-    
-    // =================== NAVIGATION ===================
-    DOM.navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            navigateTo(link.dataset.nav);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         });
     });
     
     // =================== REFRESH ===================
-<<<<<<< HEAD
     DOM.refreshBtn?.addEventListener('click', async () => {
-=======
-    DOM.refreshBtn.addEventListener('click', async () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const icon = DOM.refreshBtn.querySelector('ion-icon');
         icon.classList.add('animate-spin');
         
@@ -3939,41 +2896,25 @@ function initEventListeners() {
     });
     
     // =================== DASHBOARD ===================
-<<<<<<< HEAD
     DOM.searchInput?.addEventListener('input', Util.debounce(applyFilters, 300));
     DOM.statusFilter?.addEventListener('change', applyFilters);
     DOM.urgencyFilter?.addEventListener('change', applyFilters);
     
     DOM.addProjectBtn?.addEventListener('click', () => openProjectModal());
-=======
-    DOM.searchInput.addEventListener('input', Util.debounce(applyFilters, 300));
-    DOM.statusFilter.addEventListener('change', applyFilters);
-    DOM.urgencyFilter.addEventListener('change', applyFilters);
-    
-    DOM.addProjectBtn.addEventListener('click', () => openProjectModal());
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     document.querySelectorAll('.add-project-trigger').forEach(btn => {
         btn.addEventListener('click', () => openProjectModal());
     });
     
     // =================== MEMBERS ===================
-<<<<<<< HEAD
     DOM.addMemberBtn?.addEventListener('click', openMemberModal);
-=======
-    DOM.addMemberBtn.addEventListener('click', openMemberModal);
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     
     document.querySelectorAll('.add-member-trigger').forEach(btn => {
         btn.addEventListener('click', openMemberModal);
     });
     
     // =================== PROJECT DETAIL ===================
-<<<<<<< HEAD
     DOM.backToDashboardBtn?.addEventListener('click', () => {
-=======
-    DOM.backToDashboardBtn.addEventListener('click', () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         if (STATE.hasUnsavedChanges) {
             STATE.discardCallback = () => {
                 STATE.hasUnsavedChanges = false;
@@ -3985,19 +2926,11 @@ function initEventListeners() {
         }
     });
     
-<<<<<<< HEAD
     DOM.editProjectBtn?.addEventListener('click', () => setProjectDetailEditMode());
     DOM.cancelEditBtn?.addEventListener('click', cancelEdit);
     DOM.saveProjectBtn?.addEventListener('click', saveProjectChanges);
     
     DOM.deleteProjectBtn?.addEventListener('click', () => {
-=======
-    DOM.editProjectBtn.addEventListener('click', () => setProjectDetailEditMode());
-    DOM.cancelEditBtn.addEventListener('click', cancelEdit);
-    DOM.saveProjectBtn.addEventListener('click', saveProjectChanges);
-    
-    DOM.deleteProjectBtn.addEventListener('click', () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const project = STATE.projects.find(p => p.id === STATE.currentProjectId);
         if (project) {
             openDeleteModal('project', project.id, project.name);
@@ -4005,24 +2938,16 @@ function initEventListeners() {
     });
     
     // Description expand
-<<<<<<< HEAD
     DOM.descriptionDisplay?.addEventListener('click', openDescriptionModal);
     DOM.expandDescriptionBtn?.addEventListener('click', openDescriptionModal);
     
     // Track changes
-=======
-    DOM.descriptionDisplay.addEventListener('click', openDescriptionModal);
-    DOM.expandDescriptionBtn?.addEventListener('click', openDescriptionModal);
-    
-    // Track changes for unsaved changes warning
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
     const trackChange = () => {
         if (STATE.isEditMode) {
             STATE.hasUnsavedChanges = checkForChanges();
         }
     };
     
-<<<<<<< HEAD
     DOM.projectNameInput?.addEventListener('input', trackChange);
     DOM.projectStatusSelect?.addEventListener('change', trackChange);
     DOM.projectMoodSelect?.addEventListener('change', trackChange);
@@ -4047,32 +2972,6 @@ function initEventListeners() {
     
     // Date validation
     DOM.projectFormStartDate?.addEventListener('change', () => {
-=======
-    DOM.projectNameInput.addEventListener('input', trackChange);
-    DOM.projectStatusSelect.addEventListener('change', trackChange);
-    DOM.projectMoodSelect.addEventListener('change', trackChange);
-    DOM.projectStartDateInput.addEventListener('change', trackChange);
-    DOM.projectDeadlineInput.addEventListener('change', trackChange);
-    DOM.projectUrgencySelect.addEventListener('change', trackChange);
-    
-    // =================== TEAM MEMBERS (Project Detail) ===================
-    DOM.addTeamMemberBtn.addEventListener('click', showTeamMemberSelector);
-    DOM.confirmAddMember.addEventListener('click', addTeamMember);
-    DOM.cancelAddMember.addEventListener('click', hideTeamMemberSelector);
-    
-    // =================== FILES (Project Detail) ===================
-    DOM.addFileBtn.addEventListener('click', showFileInput);
-    DOM.confirmAddFile.addEventListener('click', addFile);
-    DOM.cancelAddFile.addEventListener('click', hideFileInput);
-    
-    // =================== PROJECT MODAL ===================
-    DOM.closeProjectModal.addEventListener('click', closeProjectModal);
-    DOM.projectModalOverlay.addEventListener('click', closeProjectModal);
-    DOM.projectForm.addEventListener('submit', submitProjectForm);
-    
-    // Date validation on change
-    DOM.projectFormStartDate.addEventListener('change', () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const start = DOM.projectFormStartDate.value;
         const end = DOM.projectFormDeadline.value;
         if (start && end && !Util.validateDateRange(start, end)) {
@@ -4082,11 +2981,7 @@ function initEventListeners() {
         }
     });
     
-<<<<<<< HEAD
     DOM.projectFormDeadline?.addEventListener('change', () => {
-=======
-    DOM.projectFormDeadline.addEventListener('change', () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const start = DOM.projectFormStartDate.value;
         const end = DOM.projectFormDeadline.value;
         if (start && end && !Util.validateDateRange(start, end)) {
@@ -4096,7 +2991,6 @@ function initEventListeners() {
         }
     });
     
-<<<<<<< HEAD
     // =================== PROJECT MODAL - TEAM ===================
     DOM.projectFormAddMemberBtn?.addEventListener('click', showModalMemberSelector);
     DOM.projectFormConfirmAddMember?.addEventListener('click', addModalTeamMember);
@@ -4120,31 +3014,6 @@ function initEventListeners() {
     DOM.cancelMemberPopupEditBtn?.addEventListener('click', exitMemberPopupEditMode);
     
     DOM.deleteMemberInPopupBtn?.addEventListener('click', () => {
-=======
-    // =================== PROJECT MODAL - TEAM MEMBERS ===================
-    DOM.projectFormAddMemberBtn.addEventListener('click', showModalMemberSelector);
-    DOM.projectFormConfirmAddMember.addEventListener('click', addModalTeamMember);
-    DOM.projectFormCancelAddMember.addEventListener('click', hideModalMemberSelector);
-
-    // =================== PROJECT MODAL - FILES ===================
-    DOM.projectFormAddFileBtn.addEventListener('click', showModalFileInput);
-    DOM.projectFormConfirmAddFile.addEventListener('click', addModalFile);
-    DOM.projectFormCancelAddFile.addEventListener('click', hideModalFileInput);
-    
-    // =================== MEMBER MODAL ===================
-    DOM.closeMemberModal.addEventListener('click', closeMemberModal);
-    DOM.memberModalOverlay.addEventListener('click', closeMemberModal);
-    DOM.memberForm.addEventListener('submit', submitMemberForm);
-    
-    // =================== MEMBER DETAIL POPUP ===================
-    DOM.closeMemberDetailPopup.addEventListener('click', closeMemberDetailPopup);
-    DOM.memberDetailOverlay.addEventListener('click', closeMemberDetailPopup);
-    DOM.editMemberInPopupBtn.addEventListener('click', enterMemberPopupEditMode);
-    DOM.saveMemberPopupBtn.addEventListener('click', saveMemberFromPopup);
-    DOM.cancelMemberPopupEditBtn.addEventListener('click', exitMemberPopupEditMode);
-    
-    DOM.deleteMemberInPopupBtn.addEventListener('click', () => {
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         const member = Util.getMemberById(STATE.currentMemberId, STATE.members);
         if (member) {
             openDeleteModal('member', member.member_id, member.name);
@@ -4152,7 +3021,6 @@ function initEventListeners() {
     });
     
     // =================== DESCRIPTION MODAL ===================
-<<<<<<< HEAD
     DOM.closeDescriptionModal?.addEventListener('click', closeDescriptionModal);
     DOM.descriptionModalOverlay?.addEventListener('click', closeDescriptionModal);
     
@@ -4168,24 +3036,6 @@ function initEventListeners() {
     
     // =================== KEYBOARD SHORTCUTS ===================
     document.addEventListener('keydown', (e) => {
-=======
-    DOM.closeDescriptionModal.addEventListener('click', closeDescriptionModal);
-    DOM.descriptionModalOverlay.addEventListener('click', closeDescriptionModal);
-    
-    // =================== DISCARD MODAL ===================
-    DOM.cancelDiscardBtn.addEventListener('click', cancelDiscard);
-    DOM.confirmDiscardBtn.addEventListener('click', confirmDiscard);
-    DOM.discardModalOverlay.addEventListener('click', cancelDiscard);
-    
-    // =================== DELETE MODAL ===================
-    DOM.cancelDeleteBtn.addEventListener('click', closeDeleteModal);
-    DOM.confirmDeleteBtn.addEventListener('click', confirmDelete);
-    DOM.deleteModalOverlay.addEventListener('click', closeDeleteModal);
-    
-    // =================== KEYBOARD SHORTCUTS ===================
-    document.addEventListener('keydown', (e) => {
-        // Escape key
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
         if (e.key === 'Escape') {
             if (!DOM.projectModal.classList.contains('hidden')) {
                 closeProjectModal();
@@ -4220,7 +3070,6 @@ function initEventListeners() {
             e.returnValue = '';
         }
     });
-<<<<<<< HEAD
     
     // =================== VISIBILITY CHANGE ===============
     document.addEventListener('visibilitychange', () => {
@@ -4545,15 +3394,10 @@ window.switchRole = switchRole;
 window.enableDemoMode = enableDemoMode;
 window.runDiagnostics = runDiagnostics;
 
-=======
-}
-
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
 // ============================================================
 // =================== 🏁 STARTUP =============================
 // ============================================================
 
-<<<<<<< HEAD
 /**
  * Initialize the application on DOM ready
  */
@@ -4644,10 +3488,3 @@ window.SquidX = {
 };
 
 console.log('[SquidX] Application module loaded. Access via window.SquidX');
-=======
-document.addEventListener('DOMContentLoaded', () => {
-    initDOMReferences();
-    initEventListeners();
-    checkAuth();
-});
->>>>>>> 8d3928d04fbc12b9829bc58a80ea3e11c782bfcd
